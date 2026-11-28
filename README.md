@@ -11,7 +11,7 @@ The repository is organised roughly by experiment. Each folder under `experiment
 | `nu2_frontend` | Eq. 1 with the corrected rank | A1, D6 | Verilator 5 |
 | `zcu104_system` | complete system on a ZCU104, submitted and corrected rank | A1, A4, D5 | Verilator 5 for the equivalence check; Vivado to rebuild |
 
-`figures/` holds the figures linked from the response: the $\nu_2$ placement of a 4-bit Fenwick tree beside XOR banking over a crossbar (one colour per bank in both), the complete-system architecture of `zcu104_system`, and its Vivado block design.
+`figures/` holds the figures linked from the response: the ν₂ placement of a 4-bit Fenwick tree beside XOR banking over a crossbar (one colour per bank in both), the complete-system architecture of `zcu104_system`, and its Vivado block design.
 
 ## Layout
 
@@ -49,7 +49,7 @@ Downloads Nasdaq's public TotalView-ITCH 5.0 sample of 30 January 2019, regenera
 experiments/table4_synthesis/run_experiment.sh [--pulp-sim] [--verify] [--strategy default|ExtraTimingOpt|Explore] [--baseline]
 ```
 
-Out-of-context implementation on the xc7z020-3 with input and output delays of 10% of the clock period; $F_{max} = 1/(T - \mathrm{WNS})$ over the worst register-to-register path; vectorless power.
+Out-of-context implementation on the xc7z020-3 with input and output delays of 10% of the clock period; F<sub>max</sub> = 1/(T − WNS) over the worst register-to-register path; vectorless power.
 
 1. The default run reproduces Table 4's area and power for SALSA.
 2. `--verify` re-implements at the extrapolated period. With `--strategy ExtraTimingOpt`, the same RTL closes timing at 2.824 ns (354 MHz). Both runs are in `out/` (`summary.csv`, and the reports under `default/` and `extratimingopt/`).
@@ -65,11 +65,11 @@ pip install z3-solver
 experiments/proofs/run_experiment.sh
 ```
 
-The configuration rule is $b$ smallest with $W - b \le 2^b$, $B = 2^b$, $K = W - b$ ($W = 32$ gives $B = 32$, $K = 27$). For every key width from 16 to 32, Z3 proves, for every $W$-bit value:
+The configuration rule is *b* smallest with W − b ≤ 2<sup>b</sup>, B = 2<sup>b</sup>, K = W − b (W = 32 gives B = 32, K = 27). For every key width from 16 to 32, Z3 proves, for every *W*-bit value:
 
-- along update walks ($v \mathrel{+}= v \,\&\, {-v}$) and query walks ($v \mathrel{\&}= v - 1$), consecutive banked nodes share the anchor and $\nu_2$ strictly increases;
-- once $lo = 0$, a walk never re-enters the body;
-- ranks below $K \le B$ with one anchor map to distinct banks.
+- along update walks (`v += v & -v`) and query walks (`v &= v - 1`), consecutive banked nodes share the anchor and ν₂ strictly increases;
+- once `lo = 0`, a walk never re-enters the body;
+- ranks below K ≤ B with one anchor map to distinct banks.
 
 ## `trie_dependencies`: trie dependencies (Section 5.2)
 
@@ -79,21 +79,21 @@ experiments/trie_dependencies/run_experiment.sh
 
 A cycle-level model of the Section 5.2 setup: the 466,549-key dictionary (cloned from the C² repository), 16 banks, the three shallowest levels in registers, and every key looked up once in random order, with dynamic arbitration or reserved admission.
 
-- The level pipeline places level $\ell$ in bank $\ell \bmod 16$.
-- SALSA places it in bank $(\ell + g(p)) \bmod 16$, with $p$ the two-character prefix and $g$ chosen greedily (heaviest anchor first) to balance capacity (`salsa_cap`) or read traffic (`salsa_trf`).
+- The level pipeline places level ℓ in bank ℓ mod 16.
+- SALSA places it in bank (ℓ + g(p)) mod 16, with *p* the two-character prefix and *g* chosen greedily (heaviest anchor first) to balance capacity (`salsa_cap`) or read traffic (`salsa_trf`).
 - The `addr` placement (a hash of the node's prefix) is an extra point of comparison, not Section 5.2's XOR banking.
 
 Nanosecond columns assume 300 MHz.
 
 Output columns: throughput, conflict rate, mean admission wait, latency mean / p50 / p99 / max in cycles, the same in ns, and admission wait p50 / p99 / max in cycles (non-zero only under reserved admission). The script checks its output against the reported run (`runs_52_words.txt`).
 
-## `nu2_frontend`: the $\nu_2$ front end
+## `nu2_frontend`: the ν₂ front end
 
 ```bash
 experiments/nu2_frontend/run_experiment.sh
 ```
 
-`salsa_pull.sv` selects the placement by parameters (group $\mathbb{Z}_B$ or $\mathbb{F}_2$; rotation by identity, an odd multiplier, an XOR mask or a table) and rejects non-bijective rotations. Its default is checked cycle by cycle against `salsa_fenwick_pull_nu2.sv`, the front end inside the $\nu_2$ system of `zcu104_system`, configured as that system instantiates it ($\nu_2$ rank, no input or issue registers). Four other placements are checked against a reference model, over 200,000 random queries and updates.
+`salsa_pull.sv` selects the placement by parameters (group ℤ<sub>B</sub> or 𝔽₂; rotation by identity, an odd multiplier, an XOR mask or a table) and rejects non-bijective rotations. Its default is checked cycle by cycle against `salsa_fenwick_pull_nu2.sv`, the front end inside the ν₂ system of `zcu104_system`, configured as that system instantiates it (ν₂ rank, no input or issue registers). Four other placements are checked against a reference model, over 200,000 random queries and updates.
 
 ## `zcu104_system`: the complete ZCU104 system
 
@@ -108,7 +108,7 @@ The system is the Zynq UltraScale+ processor, an AXI DMA, and the SALSA core (fr
 
 Each variant's `out/` holds the post-route reports, the bitstream and hardware handoff used on the board, and the board run (`out/board/results.json`, which records the same checksums).
 
-| | popcount | $\nu_2$ |
+| | popcount | ν₂ |
 |---|---|---|
 | post-route at 300 MHz (setup / hold slack) | +0.009 / +0.010 ns, 0 of 35,955 endpoints failing | +0.031 / +0.010 ns, 0 of 37,839 endpoints failing |
 | 100 million random queries | 0 errors, 1.000004 cycles per query | 0 errors, 1.000004 cycles per query |
