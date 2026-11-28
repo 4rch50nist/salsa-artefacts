@@ -101,7 +101,7 @@ experiments/nu2_frontend/run_experiment.sh
 experiments/zcu104_system/run_experiment.sh [--rebuild]
 ```
 
-The system is the Zynq UltraScale+ processor, an AXI DMA, and the SALSA core (front end, banked memories, reduction, forwarding), connected as in `block_design.tcl` (shown in `figures/zcu104_block_design.png`). It was built and run on the board twice, with the same block design:
+The system is the Zynq UltraScale+ processor, an AXI DMA, and the SALSA core (front end, banked memories, reduction, forwarding), connected as in `block_design.tcl` (shown in `figures/zcu104_block_design.pdf`). It was built and run on the board twice, with the same block design:
 
 - `popcount/`: the submitted design. Its front end equals `rtl/salsa_fenwick_pull.sv` cycle by cycle (checked over 1,000,000 random cycles by `tb_frozen_equivalence.sv`; the system build only removes the input and issue registers). It serves queries.
 - `nu2/`: the corrected rank (`nu2_frontend`'s front end), which also serves updates and mixed workloads.
