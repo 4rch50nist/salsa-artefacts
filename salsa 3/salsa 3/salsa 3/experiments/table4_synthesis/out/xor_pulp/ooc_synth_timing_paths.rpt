@@ -1,0 +1,1226 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Design       : xor_fen_top
+| Device       : 7z020-clg400
+| Speed File   : -3  PRODUCTION 1.12 2019-11-22
+| Design State : Synthesized
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             1.175ns  (required time - arrival time)
+  Source:                 tv_reg_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_reg_en_reg[0]/R
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.381ns  (logic 1.174ns (18.398%)  route 5.207ns (81.602%))
+  Logic Levels:           7  (LUT4=1 LUT5=1 LUT6=5)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+                         FDRE                                         r  tv_reg_rep__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.393     1.097 f  tv_reg_rep__0/Q
+                         net (fo=122, unplaced)       0.800     1.897    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[0]_i_10__11_0
+                         LUT6 (Prop_lut6_I0_O)        0.199     2.096 f  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_18__11/O
+                         net (fo=6, unplaced)         0.543     2.639    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/ma_req[11]_11[12]
+                         LUT5 (Prop_lut5_I2_O)        0.097     2.736 f  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_150/O
+                         net (fo=4, unplaced)         0.864     3.600    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_levels[2].gen_level[2].sel
+                         LUT6 (Prop_lut6_I0_O)        0.097     3.697 f  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_39/O
+                         net (fo=2, unplaced)         0.522     4.219    u_xbar/gen_inputs[11].i_addr_dec_resp_mux/sl_gnt[12]_45[0]
+                         LUT6 (Prop_lut6_I1_O)        0.097     4.316 f  u_xbar/gen_inputs[11].i_addr_dec_resp_mux/iss_valid_i_9/O
+                         net (fo=2, unplaced)         0.851     5.167    u_xbar/gen_inputs[11].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[3]_0
+                         LUT6 (Prop_lut6_I1_O)        0.097     5.264 f  u_xbar/gen_inputs[11].i_addr_dec_resp_mux/iss_valid_i_4/O
+                         net (fo=18, unplaced)        0.520     5.784    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[11]
+                         LUT4 (Prop_lut4_I0_O)        0.097     5.881 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_reg_en[3]_i_2/O
+                         net (fo=1, unplaced)         0.511     6.392    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_reg_en[3]_i_2_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.097     6.489 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_reg_en[3]_i_1/O
+                         net (fo=4, unplaced)         0.596     7.085    u_xbar_n_19
+                         FDRE                                         r  iss_reg_en_reg[0]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+                         FDRE                                         r  iss_reg_en_reg[0]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+                         FDRE (Setup_fdre_C_R)       -0.373     8.260    iss_reg_en_reg[0]
+  -------------------------------------------------------------------
+                         required time                          8.260    <hidden>
+                         arrival time                          -7.085    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.175    <hidden>
+
+Slack (MET) :             1.175ns  (required time - arrival time)
+  Source:                 tv_reg_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_reg_en_reg[1]/R
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.381ns  (logic 1.174ns (18.398%)  route 5.207ns (81.602%))
+  Logic Levels:           7  (LUT4=1 LUT5=1 LUT6=5)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+                         FDRE                                         r  tv_reg_rep__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.393     1.097 f  tv_reg_rep__0/Q
+                         net (fo=122, unplaced)       0.800     1.897    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[0]_i_10__11_0
+                         LUT6 (Prop_lut6_I0_O)        0.199     2.096 f  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_18__11/O
+                         net (fo=6, unplaced)         0.543     2.639    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/ma_req[11]_11[12]
+                         LUT5 (Prop_lut5_I2_O)        0.097     2.736 f  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_150/O
+                         net (fo=4, unplaced)         0.864     3.600    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_levels[2].gen_level[2].sel
+                         LUT6 (Prop_lut6_I0_O)        0.097     3.697 f  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_39/O
+                         net (fo=2, unplaced)         0.522     4.219    u_xbar/gen_inputs[11].i_addr_dec_resp_mux/sl_gnt[12]_45[0]
+                         LUT6 (Prop_lut6_I1_O)        0.097     4.316 f  u_xbar/gen_inputs[11].i_addr_dec_resp_mux/iss_valid_i_9/O
+                         net (fo=2, unplaced)         0.851     5.167    u_xbar/gen_inputs[11].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[3]_0
+                         LUT6 (Prop_lut6_I1_O)        0.097     5.264 f  u_xbar/gen_inputs[11].i_addr_dec_resp_mux/iss_valid_i_4/O
+                         net (fo=18, unplaced)        0.520     5.784    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[11]
+                         LUT4 (Prop_lut4_I0_O)        0.097     5.881 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_reg_en[3]_i_2/O
+                         net (fo=1, unplaced)         0.511     6.392    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_reg_en[3]_i_2_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.097     6.489 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_reg_en[3]_i_1/O
+                         net (fo=4, unplaced)         0.596     7.085    u_xbar_n_19
+                         FDRE                                         r  iss_reg_en_reg[1]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+                         FDRE                                         r  iss_reg_en_reg[1]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+                         FDRE (Setup_fdre_C_R)       -0.373     8.260    iss_reg_en_reg[1]
+  -------------------------------------------------------------------
+                         required time                          8.260    <hidden>
+                         arrival time                          -7.085    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.175    <hidden>
+
+Slack (MET) :             1.175ns  (required time - arrival time)
+  Source:                 tv_reg_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_reg_en_reg[2]/R
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.381ns  (logic 1.174ns (18.398%)  route 5.207ns (81.602%))
+  Logic Levels:           7  (LUT4=1 LUT5=1 LUT6=5)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+                         FDRE                                         r  tv_reg_rep__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.393     1.097 f  tv_reg_rep__0/Q
+                         net (fo=122, unplaced)       0.800     1.897    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[0]_i_10__11_0
+                         LUT6 (Prop_lut6_I0_O)        0.199     2.096 f  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_18__11/O
+                         net (fo=6, unplaced)         0.543     2.639    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/ma_req[11]_11[12]
+                         LUT5 (Prop_lut5_I2_O)        0.097     2.736 f  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_150/O
+                         net (fo=4, unplaced)         0.864     3.600    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_levels[2].gen_level[2].sel
+                         LUT6 (Prop_lut6_I0_O)        0.097     3.697 f  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_39/O
+                         net (fo=2, unplaced)         0.522     4.219    u_xbar/gen_inputs[11].i_addr_dec_resp_mux/sl_gnt[12]_45[0]
+                         LUT6 (Prop_lut6_I1_O)        0.097     4.316 f  u_xbar/gen_inputs[11].i_addr_dec_resp_mux/iss_valid_i_9/O
+                         net (fo=2, unplaced)         0.851     5.167    u_xbar/gen_inputs[11].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[3]_0
+                         LUT6 (Prop_lut6_I1_O)        0.097     5.264 f  u_xbar/gen_inputs[11].i_addr_dec_resp_mux/iss_valid_i_4/O
+                         net (fo=18, unplaced)        0.520     5.784    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[11]
+                         LUT4 (Prop_lut4_I0_O)        0.097     5.881 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_reg_en[3]_i_2/O
+                         net (fo=1, unplaced)         0.511     6.392    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_reg_en[3]_i_2_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.097     6.489 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_reg_en[3]_i_1/O
+                         net (fo=4, unplaced)         0.596     7.085    u_xbar_n_19
+                         FDRE                                         r  iss_reg_en_reg[2]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+                         FDRE                                         r  iss_reg_en_reg[2]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+                         FDRE (Setup_fdre_C_R)       -0.373     8.260    iss_reg_en_reg[2]
+  -------------------------------------------------------------------
+                         required time                          8.260    <hidden>
+                         arrival time                          -7.085    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.175    <hidden>
+
+Slack (MET) :             1.175ns  (required time - arrival time)
+  Source:                 tv_reg_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_reg_en_reg[3]/R
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.381ns  (logic 1.174ns (18.398%)  route 5.207ns (81.602%))
+  Logic Levels:           7  (LUT4=1 LUT5=1 LUT6=5)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+                         FDRE                                         r  tv_reg_rep__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.393     1.097 f  tv_reg_rep__0/Q
+                         net (fo=122, unplaced)       0.800     1.897    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[0]_i_10__11_0
+                         LUT6 (Prop_lut6_I0_O)        0.199     2.096 f  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_18__11/O
+                         net (fo=6, unplaced)         0.543     2.639    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/ma_req[11]_11[12]
+                         LUT5 (Prop_lut5_I2_O)        0.097     2.736 f  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_150/O
+                         net (fo=4, unplaced)         0.864     3.600    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_levels[2].gen_level[2].sel
+                         LUT6 (Prop_lut6_I0_O)        0.097     3.697 f  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_39/O
+                         net (fo=2, unplaced)         0.522     4.219    u_xbar/gen_inputs[11].i_addr_dec_resp_mux/sl_gnt[12]_45[0]
+                         LUT6 (Prop_lut6_I1_O)        0.097     4.316 f  u_xbar/gen_inputs[11].i_addr_dec_resp_mux/iss_valid_i_9/O
+                         net (fo=2, unplaced)         0.851     5.167    u_xbar/gen_inputs[11].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[3]_0
+                         LUT6 (Prop_lut6_I1_O)        0.097     5.264 f  u_xbar/gen_inputs[11].i_addr_dec_resp_mux/iss_valid_i_4/O
+                         net (fo=18, unplaced)        0.520     5.784    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[11]
+                         LUT4 (Prop_lut4_I0_O)        0.097     5.881 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_reg_en[3]_i_2/O
+                         net (fo=1, unplaced)         0.511     6.392    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_reg_en[3]_i_2_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.097     6.489 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_reg_en[3]_i_1/O
+                         net (fo=4, unplaced)         0.596     7.085    u_xbar_n_19
+                         FDRE                                         r  iss_reg_en_reg[3]/R
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+                         FDRE                                         r  iss_reg_en_reg[3]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+                         FDRE (Setup_fdre_C_R)       -0.373     8.260    iss_reg_en_reg[3]
+  -------------------------------------------------------------------
+                         required time                          8.260    <hidden>
+                         arrival time                          -7.085    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.175    <hidden>
+
+Slack (MET) :             1.379ns  (required time - arrival time)
+  Source:                 tv_reg_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[60]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.619ns  (logic 1.271ns (19.202%)  route 5.348ns (80.798%))
+  Logic Levels:           8  (LUT5=3 LUT6=5)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+                         FDRE                                         r  tv_reg_rep__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.393     1.097 f  tv_reg_rep__0/Q
+                         net (fo=122, unplaced)       0.800     1.897    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[0]_i_10__11_0
+                         LUT6 (Prop_lut6_I0_O)        0.199     2.096 f  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_18__11/O
+                         net (fo=6, unplaced)         0.543     2.639    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/ma_req[11]_11[12]
+                         LUT5 (Prop_lut5_I2_O)        0.097     2.736 f  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_150/O
+                         net (fo=4, unplaced)         0.864     3.600    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_levels[2].gen_level[2].sel
+                         LUT6 (Prop_lut6_I0_O)        0.097     3.697 f  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_39/O
+                         net (fo=2, unplaced)         0.522     4.219    u_xbar/gen_inputs[11].i_addr_dec_resp_mux/sl_gnt[12]_45[0]
+                         LUT6 (Prop_lut6_I1_O)        0.097     4.316 f  u_xbar/gen_inputs[11].i_addr_dec_resp_mux/iss_valid_i_9/O
+                         net (fo=2, unplaced)         0.851     5.167    u_xbar/gen_inputs[11].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[3]_0
+                         LUT6 (Prop_lut6_I1_O)        0.097     5.264 f  u_xbar/gen_inputs[11].i_addr_dec_resp_mux/iss_valid_i_4/O
+                         net (fo=18, unplaced)        0.358     5.622    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[3]
+                         LUT5 (Prop_lut5_I1_O)        0.097     5.719 f  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[66]_i_4/O
+                         net (fo=4, unplaced)         0.864     6.583    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[66]_i_4_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.097     6.680 r  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[5]_i_3/O
+                         net (fo=7, unplaced)         0.546     7.226    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set_reg[60]
+                         LUT5 (Prop_lut5_I1_O)        0.097     7.323 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[60]_i_1/O
+                         net (fo=1, unplaced)         0.000     7.323    grant_bank_set[60]
+                         FDRE                                         r  iss_bank_set_reg[60]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+                         FDRE                                         r  iss_bank_set_reg[60]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+                         FDRE (Setup_fdre_C_D)        0.069     8.702    iss_bank_set_reg[60]
+  -------------------------------------------------------------------
+                         required time                          8.702    <hidden>
+                         arrival time                          -7.323    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.379    <hidden>
+
+Slack (MET) :             1.379ns  (required time - arrival time)
+  Source:                 tv_reg_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[61]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.619ns  (logic 1.271ns (19.202%)  route 5.348ns (80.798%))
+  Logic Levels:           8  (LUT5=3 LUT6=5)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+                         FDRE                                         r  tv_reg_rep__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.393     1.097 f  tv_reg_rep__0/Q
+                         net (fo=122, unplaced)       0.800     1.897    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[0]_i_10__11_0
+                         LUT6 (Prop_lut6_I0_O)        0.199     2.096 f  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_18__11/O
+                         net (fo=6, unplaced)         0.543     2.639    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/ma_req[11]_11[12]
+                         LUT5 (Prop_lut5_I2_O)        0.097     2.736 f  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_150/O
+                         net (fo=4, unplaced)         0.864     3.600    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_levels[2].gen_level[2].sel
+                         LUT6 (Prop_lut6_I0_O)        0.097     3.697 f  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_39/O
+                         net (fo=2, unplaced)         0.522     4.219    u_xbar/gen_inputs[11].i_addr_dec_resp_mux/sl_gnt[12]_45[0]
+                         LUT6 (Prop_lut6_I1_O)        0.097     4.316 f  u_xbar/gen_inputs[11].i_addr_dec_resp_mux/iss_valid_i_9/O
+                         net (fo=2, unplaced)         0.851     5.167    u_xbar/gen_inputs[11].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[3]_0
+                         LUT6 (Prop_lut6_I1_O)        0.097     5.264 f  u_xbar/gen_inputs[11].i_addr_dec_resp_mux/iss_valid_i_4/O
+                         net (fo=18, unplaced)        0.358     5.622    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[3]
+                         LUT5 (Prop_lut5_I1_O)        0.097     5.719 f  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[66]_i_4/O
+                         net (fo=4, unplaced)         0.864     6.583    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[66]_i_4_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.097     6.680 r  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[5]_i_3/O
+                         net (fo=7, unplaced)         0.546     7.226    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set_reg[60]
+                         LUT5 (Prop_lut5_I1_O)        0.097     7.323 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[61]_i_1/O
+                         net (fo=1, unplaced)         0.000     7.323    grant_bank_set[61]
+                         FDRE                                         r  iss_bank_set_reg[61]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+                         FDRE                                         r  iss_bank_set_reg[61]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+                         FDRE (Setup_fdre_C_D)        0.069     8.702    iss_bank_set_reg[61]
+  -------------------------------------------------------------------
+                         required time                          8.702    <hidden>
+                         arrival time                          -7.323    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.379    <hidden>
+
+Slack (MET) :             1.396ns  (required time - arrival time)
+  Source:                 tv_reg_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[72]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.602ns  (logic 1.276ns (19.327%)  route 5.326ns (80.673%))
+  Logic Levels:           8  (LUT5=4 LUT6=4)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+                         FDRE                                         r  tv_reg_rep__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.393     1.097 r  tv_reg_rep__0/Q
+                         net (fo=122, unplaced)       0.800     1.897    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[0]_i_10__11_0
+                         LUT6 (Prop_lut6_I0_O)        0.199     2.096 r  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_18__11/O
+                         net (fo=6, unplaced)         0.543     2.639    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/ma_req[11]_11[12]
+                         LUT5 (Prop_lut5_I2_O)        0.097     2.736 r  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_150/O
+                         net (fo=4, unplaced)         0.864     3.600    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_levels[2].gen_level[2].sel
+                         LUT6 (Prop_lut6_I0_O)        0.097     3.697 f  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[173]_i_24/O
+                         net (fo=2, unplaced)         0.522     4.219    u_xbar/gen_inputs[9].i_addr_dec_resp_mux/sl_gnt[12]_45[0]
+                         LUT6 (Prop_lut6_I1_O)        0.097     4.316 f  u_xbar/gen_inputs[9].i_addr_dec_resp_mux/iss_bank_set[173]_i_8/O
+                         net (fo=5, unplaced)         0.868     5.184    u_xbar/gen_inputs[9].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[3]_0
+                         LUT6 (Prop_lut6_I1_O)        0.097     5.281 f  u_xbar/gen_inputs[9].i_addr_dec_resp_mux/iss_bank_set[89]_i_3/O
+                         net (fo=23, unplaced)        0.364     5.645    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[1]
+                         LUT5 (Prop_lut5_I0_O)        0.102     5.747 f  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[78]_i_2/O
+                         net (fo=4, unplaced)         0.864     6.611    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[78]_i_2_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.097     6.708 f  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[6]_i_2/O
+                         net (fo=8, unplaced)         0.501     7.209    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set_reg[72]
+                         LUT5 (Prop_lut5_I0_O)        0.097     7.306 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[72]_i_1/O
+                         net (fo=1, unplaced)         0.000     7.306    grant_bank_set[72]
+                         FDRE                                         r  iss_bank_set_reg[72]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+                         FDRE                                         r  iss_bank_set_reg[72]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+                         FDRE (Setup_fdre_C_D)        0.069     8.702    iss_bank_set_reg[72]
+  -------------------------------------------------------------------
+                         required time                          8.702    <hidden>
+                         arrival time                          -7.306    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.396    <hidden>
+
+Slack (MET) :             1.451ns  (required time - arrival time)
+  Source:                 tv_reg_rep/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[65]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.547ns  (logic 1.292ns (19.734%)  route 5.255ns (80.266%))
+  Logic Levels:           8  (LUT4=1 LUT5=1 LUT6=6)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+                         FDRE                                         r  tv_reg_rep/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.393     1.097 r  tv_reg_rep/Q
+                         net (fo=122, unplaced)       0.800     1.897    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_reg_en_reg[0]
+                         LUT6 (Prop_lut6_I0_O)        0.199     2.096 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_14/O
+                         net (fo=7, unplaced)         0.875     2.971    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/ma_req[4]_4[0]
+                         LUT6 (Prop_lut6_I1_O)        0.097     3.068 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_7/O
+                         net (fo=9, unplaced)         0.552     3.620    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/p_30_in
+                         LUT6 (Prop_lut6_I2_O)        0.097     3.717 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_109/O
+                         net (fo=2, unplaced)         0.522     4.239    u_xbar/gen_inputs[6].i_addr_dec_resp_mux/p_79_in
+                         LUT6 (Prop_lut6_I1_O)        0.097     4.336 r  u_xbar/gen_inputs[6].i_addr_dec_resp_mux/iss_valid_i_26/O
+                         net (fo=4, unplaced)         0.725     5.061    u_xbar/gen_inputs[6].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[2]
+                         LUT6 (Prop_lut6_I0_O)        0.097     5.158 r  u_xbar/gen_inputs[6].i_addr_dec_resp_mux/iss_valid_i_7/O
+                         net (fo=25, unplaced)        0.366     5.524    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[6]
+                         LUT5 (Prop_lut5_I1_O)        0.102     5.626 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[61]_i_2/O
+                         net (fo=3, unplaced)         0.858     6.484    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[61]_i_2_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.097     6.581 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[5]_i_2/O
+                         net (fo=11, unplaced)        0.557     7.138    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set_reg[68]
+                         LUT4 (Prop_lut4_I0_O)        0.113     7.251 r  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[65]_i_1/O
+                         net (fo=1, unplaced)         0.000     7.251    grant_bank_set[65]
+                         FDRE                                         r  iss_bank_set_reg[65]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+                         FDRE                                         r  iss_bank_set_reg[65]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+                         FDRE (Setup_fdre_C_D)        0.069     8.702    iss_bank_set_reg[65]
+  -------------------------------------------------------------------
+                         required time                          8.702    <hidden>
+                         arrival time                          -7.251    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.451    <hidden>
+
+Slack (MET) :             1.466ns  (required time - arrival time)
+  Source:                 tv_reg_rep/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[40]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.532ns  (logic 1.271ns (19.458%)  route 5.261ns (80.542%))
+  Logic Levels:           8  (LUT4=1 LUT5=1 LUT6=6)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+                         FDRE                                         r  tv_reg_rep/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.393     1.097 r  tv_reg_rep/Q
+                         net (fo=122, unplaced)       0.800     1.897    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_reg_en_reg[0]
+                         LUT6 (Prop_lut6_I0_O)        0.199     2.096 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_14/O
+                         net (fo=7, unplaced)         0.875     2.971    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/ma_req[4]_4[0]
+                         LUT6 (Prop_lut6_I1_O)        0.097     3.068 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_7/O
+                         net (fo=9, unplaced)         0.552     3.620    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/p_30_in
+                         LUT6 (Prop_lut6_I2_O)        0.097     3.717 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_109/O
+                         net (fo=2, unplaced)         0.522     4.239    u_xbar/gen_inputs[6].i_addr_dec_resp_mux/p_79_in
+                         LUT6 (Prop_lut6_I1_O)        0.097     4.336 r  u_xbar/gen_inputs[6].i_addr_dec_resp_mux/iss_valid_i_26/O
+                         net (fo=4, unplaced)         0.725     5.061    u_xbar/gen_inputs[6].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[2]
+                         LUT6 (Prop_lut6_I0_O)        0.097     5.158 r  u_xbar/gen_inputs[6].i_addr_dec_resp_mux/iss_valid_i_7/O
+                         net (fo=25, unplaced)        0.366     5.524    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[6]
+                         LUT5 (Prop_lut5_I2_O)        0.097     5.621 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[3]_i_3/O
+                         net (fo=8, unplaced)         0.878     6.499    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[3]_i_3_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.097     6.596 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[46]_i_3/O
+                         net (fo=6, unplaced)         0.543     7.139    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/lb_reg[20]_3
+                         LUT4 (Prop_lut4_I0_O)        0.097     7.236 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[40]_i_1/O
+                         net (fo=1, unplaced)         0.000     7.236    grant_bank_set[40]
+                         FDRE                                         r  iss_bank_set_reg[40]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+                         FDRE                                         r  iss_bank_set_reg[40]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+                         FDRE (Setup_fdre_C_D)        0.069     8.702    iss_bank_set_reg[40]
+  -------------------------------------------------------------------
+                         required time                          8.702    <hidden>
+                         arrival time                          -7.236    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.466    <hidden>
+
+Slack (MET) :             1.489ns  (required time - arrival time)
+  Source:                 tv_reg_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[177]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.509ns  (logic 1.276ns (19.604%)  route 5.233ns (80.396%))
+  Logic Levels:           8  (LUT2=1 LUT5=1 LUT6=6)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+                         FDRE                                         r  tv_reg_rep__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.393     1.097 r  tv_reg_rep__0/Q
+                         net (fo=122, unplaced)       0.800     1.897    u_xbar/gen_inputs[6].i_addr_dec_resp_mux/iss_bank_set[87]_i_7
+                         LUT6 (Prop_lut6_I0_O)        0.199     2.096 r  u_xbar/gen_inputs[6].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q[3]_i_14__12/O
+                         net (fo=6, unplaced)         0.543     2.639    u_xbar/gen_outputs[9].gen_rr_arb_tree.i_rr_arb_tree/ma_req[7]_7[0]
+                         LUT5 (Prop_lut5_I2_O)        0.097     2.736 r  u_xbar/gen_outputs[9].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_231/O
+                         net (fo=5, unplaced)         0.868     3.604    u_xbar/gen_outputs[9].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_levels[2].gen_level[1].sel
+                         LUT6 (Prop_lut6_I0_O)        0.097     3.701 r  u_xbar/gen_outputs[9].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_19/O
+                         net (fo=1, unplaced)         0.840     4.541    u_xbar/gen_inputs[7].i_addr_dec_resp_mux/sl_gnt[9]_36[0]
+                         LUT6 (Prop_lut6_I1_O)        0.097     4.638 r  u_xbar/gen_inputs[7].i_addr_dec_resp_mux/iss_bank_en[14]_i_13/O
+                         net (fo=1, unplaced)         0.301     4.939    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_3_2
+                         LUT6 (Prop_lut6_I5_O)        0.097     5.036 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_8/O
+                         net (fo=2, unplaced)         0.851     5.887    u_xbar/gen_outputs[8].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_2
+                         LUT6 (Prop_lut6_I0_O)        0.097     5.984 r  u_xbar/gen_outputs[8].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_3/O
+                         net (fo=1, unplaced)         0.701     6.685    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en_reg[14]
+                         LUT6 (Prop_lut6_I0_O)        0.097     6.782 f  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_2/O
+                         net (fo=5, unplaced)         0.329     7.111    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_2_n_0
+                         LUT2 (Prop_lut2_I1_O)        0.102     7.213 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[177]_i_1/O
+                         net (fo=1, unplaced)         0.000     7.213    grant_bank_set[177]
+                         FDRE                                         r  iss_bank_set_reg[177]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+                         FDRE                                         r  iss_bank_set_reg[177]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+                         FDRE (Setup_fdre_C_D)        0.069     8.702    iss_bank_set_reg[177]
+  -------------------------------------------------------------------
+                         required time                          8.702    <hidden>
+                         arrival time                          -7.213    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.489    <hidden>
+
+Slack (MET) :             1.494ns  (required time - arrival time)
+  Source:                 tv_reg_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_en_reg[14]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.504ns  (logic 1.271ns (19.542%)  route 5.233ns (80.458%))
+  Logic Levels:           8  (LUT1=1 LUT5=1 LUT6=6)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+                         FDRE                                         r  tv_reg_rep__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.393     1.097 r  tv_reg_rep__0/Q
+                         net (fo=122, unplaced)       0.800     1.897    u_xbar/gen_inputs[6].i_addr_dec_resp_mux/iss_bank_set[87]_i_7
+                         LUT6 (Prop_lut6_I0_O)        0.199     2.096 r  u_xbar/gen_inputs[6].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q[3]_i_14__12/O
+                         net (fo=6, unplaced)         0.543     2.639    u_xbar/gen_outputs[9].gen_rr_arb_tree.i_rr_arb_tree/ma_req[7]_7[0]
+                         LUT5 (Prop_lut5_I2_O)        0.097     2.736 r  u_xbar/gen_outputs[9].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_231/O
+                         net (fo=5, unplaced)         0.868     3.604    u_xbar/gen_outputs[9].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_levels[2].gen_level[1].sel
+                         LUT6 (Prop_lut6_I0_O)        0.097     3.701 r  u_xbar/gen_outputs[9].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_19/O
+                         net (fo=1, unplaced)         0.840     4.541    u_xbar/gen_inputs[7].i_addr_dec_resp_mux/sl_gnt[9]_36[0]
+                         LUT6 (Prop_lut6_I1_O)        0.097     4.638 r  u_xbar/gen_inputs[7].i_addr_dec_resp_mux/iss_bank_en[14]_i_13/O
+                         net (fo=1, unplaced)         0.301     4.939    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_3_2
+                         LUT6 (Prop_lut6_I5_O)        0.097     5.036 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_8/O
+                         net (fo=2, unplaced)         0.851     5.887    u_xbar/gen_outputs[8].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_2
+                         LUT6 (Prop_lut6_I0_O)        0.097     5.984 r  u_xbar/gen_outputs[8].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_3/O
+                         net (fo=1, unplaced)         0.701     6.685    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en_reg[14]
+                         LUT6 (Prop_lut6_I0_O)        0.097     6.782 f  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_2/O
+                         net (fo=5, unplaced)         0.329     7.111    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_2_n_0
+                         LUT1 (Prop_lut1_I0_O)        0.097     7.208 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_1/O
+                         net (fo=1, unplaced)         0.000     7.208    grant_bank_en[14]
+                         FDRE                                         r  iss_bank_en_reg[14]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+                         FDRE                                         r  iss_bank_en_reg[14]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+                         FDRE (Setup_fdre_C_D)        0.069     8.702    iss_bank_en_reg[14]
+  -------------------------------------------------------------------
+                         required time                          8.702    <hidden>
+                         arrival time                          -7.208    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.494    <hidden>
+
+Slack (MET) :             1.494ns  (required time - arrival time)
+  Source:                 tv_reg_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[175]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.504ns  (logic 1.271ns (19.542%)  route 5.233ns (80.458%))
+  Logic Levels:           8  (LUT2=1 LUT5=1 LUT6=6)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+                         FDRE                                         r  tv_reg_rep__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.393     1.097 r  tv_reg_rep__0/Q
+                         net (fo=122, unplaced)       0.800     1.897    u_xbar/gen_inputs[6].i_addr_dec_resp_mux/iss_bank_set[87]_i_7
+                         LUT6 (Prop_lut6_I0_O)        0.199     2.096 r  u_xbar/gen_inputs[6].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q[3]_i_14__12/O
+                         net (fo=6, unplaced)         0.543     2.639    u_xbar/gen_outputs[9].gen_rr_arb_tree.i_rr_arb_tree/ma_req[7]_7[0]
+                         LUT5 (Prop_lut5_I2_O)        0.097     2.736 r  u_xbar/gen_outputs[9].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_231/O
+                         net (fo=5, unplaced)         0.868     3.604    u_xbar/gen_outputs[9].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_levels[2].gen_level[1].sel
+                         LUT6 (Prop_lut6_I0_O)        0.097     3.701 r  u_xbar/gen_outputs[9].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_19/O
+                         net (fo=1, unplaced)         0.840     4.541    u_xbar/gen_inputs[7].i_addr_dec_resp_mux/sl_gnt[9]_36[0]
+                         LUT6 (Prop_lut6_I1_O)        0.097     4.638 r  u_xbar/gen_inputs[7].i_addr_dec_resp_mux/iss_bank_en[14]_i_13/O
+                         net (fo=1, unplaced)         0.301     4.939    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_3_2
+                         LUT6 (Prop_lut6_I5_O)        0.097     5.036 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_8/O
+                         net (fo=2, unplaced)         0.851     5.887    u_xbar/gen_outputs[8].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_2
+                         LUT6 (Prop_lut6_I0_O)        0.097     5.984 r  u_xbar/gen_outputs[8].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_3/O
+                         net (fo=1, unplaced)         0.701     6.685    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en_reg[14]
+                         LUT6 (Prop_lut6_I0_O)        0.097     6.782 f  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_2/O
+                         net (fo=5, unplaced)         0.329     7.111    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_2_n_0
+                         LUT2 (Prop_lut2_I1_O)        0.097     7.208 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[175]_i_1/O
+                         net (fo=1, unplaced)         0.000     7.208    grant_bank_set[175]
+                         FDRE                                         r  iss_bank_set_reg[175]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+                         FDRE                                         r  iss_bank_set_reg[175]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+                         FDRE (Setup_fdre_C_D)        0.069     8.702    iss_bank_set_reg[175]
+  -------------------------------------------------------------------
+                         required time                          8.702    <hidden>
+                         arrival time                          -7.208    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.494    <hidden>
+
+Slack (MET) :             1.494ns  (required time - arrival time)
+  Source:                 tv_reg_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[178]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.504ns  (logic 1.271ns (19.542%)  route 5.233ns (80.458%))
+  Logic Levels:           8  (LUT2=1 LUT5=1 LUT6=6)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+                         FDRE                                         r  tv_reg_rep__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.393     1.097 r  tv_reg_rep__0/Q
+                         net (fo=122, unplaced)       0.800     1.897    u_xbar/gen_inputs[6].i_addr_dec_resp_mux/iss_bank_set[87]_i_7
+                         LUT6 (Prop_lut6_I0_O)        0.199     2.096 r  u_xbar/gen_inputs[6].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q[3]_i_14__12/O
+                         net (fo=6, unplaced)         0.543     2.639    u_xbar/gen_outputs[9].gen_rr_arb_tree.i_rr_arb_tree/ma_req[7]_7[0]
+                         LUT5 (Prop_lut5_I2_O)        0.097     2.736 r  u_xbar/gen_outputs[9].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_231/O
+                         net (fo=5, unplaced)         0.868     3.604    u_xbar/gen_outputs[9].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_levels[2].gen_level[1].sel
+                         LUT6 (Prop_lut6_I0_O)        0.097     3.701 r  u_xbar/gen_outputs[9].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_19/O
+                         net (fo=1, unplaced)         0.840     4.541    u_xbar/gen_inputs[7].i_addr_dec_resp_mux/sl_gnt[9]_36[0]
+                         LUT6 (Prop_lut6_I1_O)        0.097     4.638 r  u_xbar/gen_inputs[7].i_addr_dec_resp_mux/iss_bank_en[14]_i_13/O
+                         net (fo=1, unplaced)         0.301     4.939    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_3_2
+                         LUT6 (Prop_lut6_I5_O)        0.097     5.036 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_8/O
+                         net (fo=2, unplaced)         0.851     5.887    u_xbar/gen_outputs[8].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_2
+                         LUT6 (Prop_lut6_I0_O)        0.097     5.984 r  u_xbar/gen_outputs[8].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_3/O
+                         net (fo=1, unplaced)         0.701     6.685    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en_reg[14]
+                         LUT6 (Prop_lut6_I0_O)        0.097     6.782 f  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_2/O
+                         net (fo=5, unplaced)         0.329     7.111    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_2_n_0
+                         LUT2 (Prop_lut2_I1_O)        0.097     7.208 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[178]_i_1/O
+                         net (fo=1, unplaced)         0.000     7.208    grant_bank_set[178]
+                         FDRE                                         r  iss_bank_set_reg[178]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+                         FDRE                                         r  iss_bank_set_reg[178]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+                         FDRE (Setup_fdre_C_D)        0.069     8.702    iss_bank_set_reg[178]
+  -------------------------------------------------------------------
+                         required time                          8.702    <hidden>
+                         arrival time                          -7.208    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.494    <hidden>
+
+Slack (MET) :             1.494ns  (required time - arrival time)
+  Source:                 tv_reg_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[179]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.504ns  (logic 1.271ns (19.542%)  route 5.233ns (80.458%))
+  Logic Levels:           8  (LUT2=1 LUT5=1 LUT6=6)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+                         FDRE                                         r  tv_reg_rep__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.393     1.097 r  tv_reg_rep__0/Q
+                         net (fo=122, unplaced)       0.800     1.897    u_xbar/gen_inputs[6].i_addr_dec_resp_mux/iss_bank_set[87]_i_7
+                         LUT6 (Prop_lut6_I0_O)        0.199     2.096 r  u_xbar/gen_inputs[6].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q[3]_i_14__12/O
+                         net (fo=6, unplaced)         0.543     2.639    u_xbar/gen_outputs[9].gen_rr_arb_tree.i_rr_arb_tree/ma_req[7]_7[0]
+                         LUT5 (Prop_lut5_I2_O)        0.097     2.736 r  u_xbar/gen_outputs[9].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_231/O
+                         net (fo=5, unplaced)         0.868     3.604    u_xbar/gen_outputs[9].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_levels[2].gen_level[1].sel
+                         LUT6 (Prop_lut6_I0_O)        0.097     3.701 r  u_xbar/gen_outputs[9].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_19/O
+                         net (fo=1, unplaced)         0.840     4.541    u_xbar/gen_inputs[7].i_addr_dec_resp_mux/sl_gnt[9]_36[0]
+                         LUT6 (Prop_lut6_I1_O)        0.097     4.638 r  u_xbar/gen_inputs[7].i_addr_dec_resp_mux/iss_bank_en[14]_i_13/O
+                         net (fo=1, unplaced)         0.301     4.939    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_3_2
+                         LUT6 (Prop_lut6_I5_O)        0.097     5.036 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_8/O
+                         net (fo=2, unplaced)         0.851     5.887    u_xbar/gen_outputs[8].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_2
+                         LUT6 (Prop_lut6_I0_O)        0.097     5.984 r  u_xbar/gen_outputs[8].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_3/O
+                         net (fo=1, unplaced)         0.701     6.685    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en_reg[14]
+                         LUT6 (Prop_lut6_I0_O)        0.097     6.782 f  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_2/O
+                         net (fo=5, unplaced)         0.329     7.111    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[14]_i_2_n_0
+                         LUT2 (Prop_lut2_I1_O)        0.097     7.208 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[179]_i_1/O
+                         net (fo=1, unplaced)         0.000     7.208    grant_bank_set[179]
+                         FDRE                                         r  iss_bank_set_reg[179]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+                         FDRE                                         r  iss_bank_set_reg[179]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+                         FDRE (Setup_fdre_C_D)        0.069     8.702    iss_bank_set_reg[179]
+  -------------------------------------------------------------------
+                         required time                          8.702    <hidden>
+                         arrival time                          -7.208    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.494    <hidden>
+
+Slack (MET) :             1.514ns  (required time - arrival time)
+  Source:                 tv_reg_rep/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[39]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.484ns  (logic 1.271ns (19.602%)  route 5.213ns (80.398%))
+  Logic Levels:           8  (LUT5=2 LUT6=6)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+                         FDRE                                         r  tv_reg_rep/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.393     1.097 r  tv_reg_rep/Q
+                         net (fo=122, unplaced)       0.800     1.897    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_reg_en_reg[0]
+                         LUT6 (Prop_lut6_I0_O)        0.199     2.096 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_14/O
+                         net (fo=7, unplaced)         0.875     2.971    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/ma_req[4]_4[0]
+                         LUT6 (Prop_lut6_I1_O)        0.097     3.068 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_7/O
+                         net (fo=9, unplaced)         0.552     3.620    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/p_30_in
+                         LUT6 (Prop_lut6_I2_O)        0.097     3.717 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_109/O
+                         net (fo=2, unplaced)         0.522     4.239    u_xbar/gen_inputs[6].i_addr_dec_resp_mux/p_79_in
+                         LUT6 (Prop_lut6_I1_O)        0.097     4.336 r  u_xbar/gen_inputs[6].i_addr_dec_resp_mux/iss_valid_i_26/O
+                         net (fo=4, unplaced)         0.725     5.061    u_xbar/gen_inputs[6].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[2]
+                         LUT6 (Prop_lut6_I0_O)        0.097     5.158 r  u_xbar/gen_inputs[6].i_addr_dec_resp_mux/iss_valid_i_7/O
+                         net (fo=25, unplaced)        0.366     5.524    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[6]
+                         LUT5 (Prop_lut5_I2_O)        0.097     5.621 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[3]_i_3/O
+                         net (fo=8, unplaced)         0.878     6.499    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[3]_i_3_n_0
+                         LUT6 (Prop_lut6_I0_O)        0.097     6.596 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[46]_i_3/O
+                         net (fo=6, unplaced)         0.495     7.091    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/lb_reg[20]_3
+                         LUT5 (Prop_lut5_I0_O)        0.097     7.188 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[39]_i_1/O
+                         net (fo=1, unplaced)         0.000     7.188    grant_bank_set[39]
+                         FDRE                                         r  iss_bank_set_reg[39]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+                         FDRE                                         r  iss_bank_set_reg[39]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+                         FDRE (Setup_fdre_C_D)        0.069     8.702    iss_bank_set_reg[39]
+  -------------------------------------------------------------------
+                         required time                          8.702    <hidden>
+                         arrival time                          -7.188    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.514    <hidden>
+
+Slack (MET) :             1.553ns  (required time - arrival time)
+  Source:                 tv_reg_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[74]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.445ns  (logic 1.281ns (19.876%)  route 5.164ns (80.124%))
+  Logic Levels:           8  (LUT3=1 LUT5=3 LUT6=4)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+                         FDRE                                         r  tv_reg_rep__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.393     1.097 r  tv_reg_rep__0/Q
+                         net (fo=122, unplaced)       0.800     1.897    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[0]_i_10__11_0
+                         LUT6 (Prop_lut6_I0_O)        0.199     2.096 r  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_18__11/O
+                         net (fo=6, unplaced)         0.543     2.639    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/ma_req[11]_11[12]
+                         LUT5 (Prop_lut5_I2_O)        0.097     2.736 r  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_150/O
+                         net (fo=4, unplaced)         0.864     3.600    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_levels[2].gen_level[2].sel
+                         LUT6 (Prop_lut6_I0_O)        0.097     3.697 f  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[173]_i_24/O
+                         net (fo=2, unplaced)         0.522     4.219    u_xbar/gen_inputs[9].i_addr_dec_resp_mux/sl_gnt[12]_45[0]
+                         LUT6 (Prop_lut6_I1_O)        0.097     4.316 f  u_xbar/gen_inputs[9].i_addr_dec_resp_mux/iss_bank_set[173]_i_8/O
+                         net (fo=5, unplaced)         0.868     5.184    u_xbar/gen_inputs[9].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[3]_0
+                         LUT6 (Prop_lut6_I1_O)        0.097     5.281 f  u_xbar/gen_inputs[9].i_addr_dec_resp_mux/iss_bank_set[89]_i_3/O
+                         net (fo=23, unplaced)        0.364     5.645    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[1]
+                         LUT5 (Prop_lut5_I0_O)        0.102     5.747 f  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[78]_i_2/O
+                         net (fo=4, unplaced)         0.864     6.611    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[78]_i_2_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.097     6.708 f  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[6]_i_2/O
+                         net (fo=8, unplaced)         0.339     7.047    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set_reg[72]
+                         LUT3 (Prop_lut3_I2_O)        0.102     7.149 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[74]_i_1/O
+                         net (fo=1, unplaced)         0.000     7.149    grant_bank_set[74]
+                         FDRE                                         r  iss_bank_set_reg[74]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+                         FDRE                                         r  iss_bank_set_reg[74]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+                         FDRE (Setup_fdre_C_D)        0.069     8.702    iss_bank_set_reg[74]
+  -------------------------------------------------------------------
+                         required time                          8.702    <hidden>
+                         arrival time                          -7.149    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.553    <hidden>
+
+Slack (MET) :             1.556ns  (required time - arrival time)
+  Source:                 tv_reg_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[109]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.442ns  (logic 1.276ns (19.808%)  route 5.166ns (80.192%))
+  Logic Levels:           8  (LUT3=1 LUT5=2 LUT6=5)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+                         FDRE                                         r  tv_reg_rep__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.393     1.097 r  tv_reg_rep__0/Q
+                         net (fo=122, unplaced)       0.800     1.897    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[0]_i_10__11_0
+                         LUT6 (Prop_lut6_I0_O)        0.199     2.096 r  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_18__11/O
+                         net (fo=6, unplaced)         0.543     2.639    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/ma_req[11]_11[12]
+                         LUT5 (Prop_lut5_I2_O)        0.097     2.736 r  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_150/O
+                         net (fo=4, unplaced)         0.864     3.600    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_levels[2].gen_level[2].sel
+                         LUT6 (Prop_lut6_I0_O)        0.097     3.697 f  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[173]_i_24/O
+                         net (fo=2, unplaced)         0.522     4.219    u_xbar/gen_inputs[9].i_addr_dec_resp_mux/sl_gnt[12]_45[0]
+                         LUT6 (Prop_lut6_I1_O)        0.097     4.316 f  u_xbar/gen_inputs[9].i_addr_dec_resp_mux/iss_bank_set[173]_i_8/O
+                         net (fo=5, unplaced)         0.868     5.184    u_xbar/gen_inputs[9].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[3]_0
+                         LUT6 (Prop_lut6_I1_O)        0.097     5.281 f  u_xbar/gen_inputs[9].i_addr_dec_resp_mux/iss_bank_set[89]_i_3/O
+                         net (fo=23, unplaced)        0.364     5.645    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[1]
+                         LUT5 (Prop_lut5_I4_O)        0.102     5.747 f  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[118]_i_2/O
+                         net (fo=6, unplaced)         0.872     6.619    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/lb_reg[30]_0
+                         LUT6 (Prop_lut6_I0_O)        0.097     6.716 f  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[9]_i_2/O
+                         net (fo=6, unplaced)         0.333     7.049    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set_reg[108]
+                         LUT3 (Prop_lut3_I2_O)        0.097     7.146 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[109]_i_1/O
+                         net (fo=1, unplaced)         0.000     7.146    grant_bank_set[109]
+                         FDRE                                         r  iss_bank_set_reg[109]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+                         FDRE                                         r  iss_bank_set_reg[109]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+                         FDRE (Setup_fdre_C_D)        0.069     8.702    iss_bank_set_reg[109]
+  -------------------------------------------------------------------
+                         required time                          8.702    <hidden>
+                         arrival time                          -7.146    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.556    <hidden>
+
+Slack (MET) :             1.557ns  (required time - arrival time)
+  Source:                 tv_reg_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[116]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.441ns  (logic 1.291ns (20.043%)  route 5.150ns (79.957%))
+  Logic Levels:           8  (LUT3=1 LUT5=2 LUT6=5)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+                         FDRE                                         r  tv_reg_rep__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.393     1.097 f  tv_reg_rep__0/Q
+                         net (fo=122, unplaced)       0.800     1.897    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[0]_i_10__11_0
+                         LUT6 (Prop_lut6_I0_O)        0.199     2.096 f  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_18__11/O
+                         net (fo=6, unplaced)         0.543     2.639    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/ma_req[11]_11[12]
+                         LUT5 (Prop_lut5_I2_O)        0.097     2.736 f  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_150/O
+                         net (fo=4, unplaced)         0.864     3.600    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_levels[2].gen_level[2].sel
+                         LUT6 (Prop_lut6_I0_O)        0.097     3.697 r  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[173]_i_24/O
+                         net (fo=2, unplaced)         0.522     4.219    u_xbar/gen_inputs[9].i_addr_dec_resp_mux/sl_gnt[12]_45[0]
+                         LUT6 (Prop_lut6_I1_O)        0.097     4.316 r  u_xbar/gen_inputs[9].i_addr_dec_resp_mux/iss_bank_set[173]_i_8/O
+                         net (fo=5, unplaced)         0.868     5.184    u_xbar/gen_inputs[9].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[3]_0
+                         LUT6 (Prop_lut6_I1_O)        0.097     5.281 r  u_xbar/gen_inputs[9].i_addr_dec_resp_mux/iss_bank_set[89]_i_3/O
+                         net (fo=23, unplaced)        0.364     5.645    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[1]
+                         LUT5 (Prop_lut5_I4_O)        0.102     5.747 r  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[118]_i_2/O
+                         net (fo=6, unplaced)         0.872     6.619    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/lb_reg[30]_0
+                         LUT6 (Prop_lut6_I0_O)        0.097     6.716 r  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[9]_i_2/O
+                         net (fo=6, unplaced)         0.317     7.033    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/lb_reg[30]_1
+                         LUT3 (Prop_lut3_I1_O)        0.112     7.145 r  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[116]_i_1/O
+                         net (fo=1, unplaced)         0.000     7.145    grant_bank_set[116]
+                         FDRE                                         r  iss_bank_set_reg[116]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+                         FDRE                                         r  iss_bank_set_reg[116]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+                         FDRE (Setup_fdre_C_D)        0.069     8.702    iss_bank_set_reg[116]
+  -------------------------------------------------------------------
+                         required time                          8.702    <hidden>
+                         arrival time                          -7.145    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.557    <hidden>
+
+Slack (MET) :             1.557ns  (required time - arrival time)
+  Source:                 tv_reg_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[119]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.441ns  (logic 1.291ns (20.043%)  route 5.150ns (79.957%))
+  Logic Levels:           8  (LUT3=1 LUT5=2 LUT6=5)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+                         FDRE                                         r  tv_reg_rep__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.393     1.097 f  tv_reg_rep__0/Q
+                         net (fo=122, unplaced)       0.800     1.897    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[0]_i_10__11_0
+                         LUT6 (Prop_lut6_I0_O)        0.199     2.096 f  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_18__11/O
+                         net (fo=6, unplaced)         0.543     2.639    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/ma_req[11]_11[12]
+                         LUT5 (Prop_lut5_I2_O)        0.097     2.736 f  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_150/O
+                         net (fo=4, unplaced)         0.864     3.600    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_levels[2].gen_level[2].sel
+                         LUT6 (Prop_lut6_I0_O)        0.097     3.697 r  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[173]_i_24/O
+                         net (fo=2, unplaced)         0.522     4.219    u_xbar/gen_inputs[9].i_addr_dec_resp_mux/sl_gnt[12]_45[0]
+                         LUT6 (Prop_lut6_I1_O)        0.097     4.316 r  u_xbar/gen_inputs[9].i_addr_dec_resp_mux/iss_bank_set[173]_i_8/O
+                         net (fo=5, unplaced)         0.868     5.184    u_xbar/gen_inputs[9].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[3]_0
+                         LUT6 (Prop_lut6_I1_O)        0.097     5.281 r  u_xbar/gen_inputs[9].i_addr_dec_resp_mux/iss_bank_set[89]_i_3/O
+                         net (fo=23, unplaced)        0.364     5.645    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[1]
+                         LUT5 (Prop_lut5_I4_O)        0.102     5.747 r  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[118]_i_2/O
+                         net (fo=6, unplaced)         0.872     6.619    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/lb_reg[30]_0
+                         LUT6 (Prop_lut6_I0_O)        0.097     6.716 r  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[9]_i_2/O
+                         net (fo=6, unplaced)         0.317     7.033    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/lb_reg[30]_1
+                         LUT3 (Prop_lut3_I1_O)        0.112     7.145 r  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[119]_i_1/O
+                         net (fo=1, unplaced)         0.000     7.145    grant_bank_set[119]
+                         FDRE                                         r  iss_bank_set_reg[119]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+                         FDRE                                         r  iss_bank_set_reg[119]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+                         FDRE (Setup_fdre_C_D)        0.069     8.702    iss_bank_set_reg[119]
+  -------------------------------------------------------------------
+                         required time                          8.702    <hidden>
+                         arrival time                          -7.145    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.557    <hidden>
+
+Slack (MET) :             1.558ns  (required time - arrival time)
+  Source:                 tv_reg_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[73]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        6.440ns  (logic 1.276ns (19.814%)  route 5.164ns (80.186%))
+  Logic Levels:           8  (LUT4=1 LUT5=3 LUT6=4)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+                         FDRE                                         r  tv_reg_rep__0/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.393     1.097 r  tv_reg_rep__0/Q
+                         net (fo=122, unplaced)       0.800     1.897    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[0]_i_10__11_0
+                         LUT6 (Prop_lut6_I0_O)        0.199     2.096 r  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_18__11/O
+                         net (fo=6, unplaced)         0.543     2.639    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/ma_req[11]_11[12]
+                         LUT5 (Prop_lut5_I2_O)        0.097     2.736 r  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_150/O
+                         net (fo=4, unplaced)         0.864     3.600    u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_levels[2].gen_level[2].sel
+                         LUT6 (Prop_lut6_I0_O)        0.097     3.697 f  u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[173]_i_24/O
+                         net (fo=2, unplaced)         0.522     4.219    u_xbar/gen_inputs[9].i_addr_dec_resp_mux/sl_gnt[12]_45[0]
+                         LUT6 (Prop_lut6_I1_O)        0.097     4.316 f  u_xbar/gen_inputs[9].i_addr_dec_resp_mux/iss_bank_set[173]_i_8/O
+                         net (fo=5, unplaced)         0.868     5.184    u_xbar/gen_inputs[9].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[3]_0
+                         LUT6 (Prop_lut6_I1_O)        0.097     5.281 f  u_xbar/gen_inputs[9].i_addr_dec_resp_mux/iss_bank_set[89]_i_3/O
+                         net (fo=23, unplaced)        0.364     5.645    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[1]
+                         LUT5 (Prop_lut5_I0_O)        0.102     5.747 f  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[78]_i_2/O
+                         net (fo=4, unplaced)         0.864     6.611    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[78]_i_2_n_0
+                         LUT5 (Prop_lut5_I0_O)        0.097     6.708 f  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[6]_i_2/O
+                         net (fo=8, unplaced)         0.339     7.047    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set_reg[72]
+                         LUT4 (Prop_lut4_I3_O)        0.097     7.144 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[73]_i_1/O
+                         net (fo=1, unplaced)         0.000     7.144    grant_bank_set[73]
+                         FDRE                                         r  iss_bank_set_reg[73]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+                         FDRE                                         r  iss_bank_set_reg[73]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+                         FDRE (Setup_fdre_C_D)        0.069     8.702    iss_bank_set_reg[73]
+  -------------------------------------------------------------------
+                         required time                          8.702    <hidden>
+                         arrival time                          -7.144    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.558    <hidden>
+
+
+
+

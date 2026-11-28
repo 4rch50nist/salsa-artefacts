@@ -1,0 +1,52 @@
+{
+ "date": "2026-09-24T19:57:41",
+ "bitstream": "salsa.bit",
+ "bit_sha256": "ce8d841bd6d4207240e2377f7f725648bd4e10d4bcedb959f2802521723c9625",
+ "hwh_sha256": "9e9f8c62587ccaa1b86c11d05590ff341a9572ee5014f9c9bb64457c9940daad",
+ "n_query": 100000000,
+ "seed": 7,
+ "ip_blocks": [
+  "salsa_0",
+  "axi_dma_0",
+  "zynq_ultra_ps_e_0"
+ ],
+ "pl_clock_mhz": 299.997,
+ "stores": 65535,
+ "store_echo_errors": 0,
+ "bank_stores": [
+  4095,
+  4095,
+  4095,
+  4095,
+  4095,
+  4095,
+  4095,
+  4095,
+  4095,
+  4095,
+  4095,
+  4095,
+  4095,
+  4095,
+  4095,
+  4095
+ ],
+ "root_stores": 15,
+ "balanced": true,
+ "query_errors": 0,
+ "counters": {
+  "cycles": 100000404,
+  "req": 100000000,
+  "res": 100000000,
+  "latency": 4,
+  "per_req": 1.00000404
+ },
+ "chunks": 100,
+ "wall_s": 0.50453375999993,
+ "latency_ns": 13.333466668000012,
+ "throughput_mqps": 299.9957880170164,
+ "hardware_s": 0.3333380133801338,
+ "power_idle_12V_W": 10.25,
+ "power_idle_INT_W": 1.5,
+ "pass": true
+}

@@ -1,0 +1,119 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Design       : xor_fen_top
+| Device       : xc7z020
+| Design State : Routed
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+High Fan-out Nets Information
+
+1. Summary
+----------
+
++---------------------------------------------------------------------------------------------+--------+-------------+
+| Net Name                                                                                    | Fanout | Driver Type |
++---------------------------------------------------------------------------------------------+--------+-------------+
+| u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/rst_n_0                                 |    436 | LUT1        |
+| rst_n                                                                                       |    257 | PORT        |
+| xbar_add[5][0]                                                                              |    191 | FDRE        |
+| xbar_add[6][1]                                                                              |    191 | FDRE        |
+| xbar_add[8][3]                                                                              |    176 | FDRE        |
+| xbar_add[4][3]                                                                              |    155 | FDRE        |
+| xbar_add[3][2]                                                                              |    151 | FDRE        |
+| xbar_add[7][2]                                                                              |    149 | FDRE        |
+| xbar_add[2][1]                                                                              |    149 | FDRE        |
+| xbar_add[1][0]                                                                              |    146 | FDRE        |
+| lb_reg_n_0_[3]                                                                              |    126 | FDRE        |
+| p_22_in[9]                                                                                  |    124 | FDRE        |
+| tv_reg_rep_n_0                                                                              |    122 | FDRE        |
+| tv_reg_rep__0_n_0                                                                           |    122 | FDRE        |
+| ls_reg[140]_rep_n_0                                                                         |    120 | FDRE        |
+| lb_reg_n_0_[2]                                                                              |     88 | FDRE        |
+| lb_reg_n_0_[1]                                                                              |     87 | FDRE        |
+| p_22_in[8]                                                                                  |     87 | FDRE        |
+| u_xbar/gen_outputs[4].gen_rr_arb_tree.i_rr_arb_tree/iv_reg                                  |     77 | LUT6        |
+| p_22_in[10]                                                                                 |     62 | FDRE        |
+| u_xbar/gen_outputs[4].gen_rr_arb_tree.i_rr_arb_tree/E[0]                                    |     50 | LUT6        |
+| u_xbar/gen_inputs[10].i_addr_dec_resp_mux/xbar_req[0]                                       |     50 | LUT2        |
+| lb_reg_n_0_[0]                                                                              |     47 | FDRE        |
+| lb_reg[30]_rep_n_0                                                                          |     46 | FDRE        |
+| u_xbar/gen_inputs[8].i_addr_dec_resp_mux/pend_reg[9][0]                                     |     42 | LUT2        |
+| pend_reg_n_0_[8]                                                                            |     38 | FDRE        |
+| u_xbar/gen_inputs[3].i_addr_dec_resp_mux/pend_reg[2][0]                                     |     35 | LUT2        |
+| u_xbar/gen_inputs[8].i_addr_dec_resp_mux/lb_reg[35]_0                                       |     34 | LUT2        |
+| pend_reg_n_0_[6]                                                                            |     33 | FDRE        |
+| u_xbar/gen_outputs[9].gen_rr_arb_tree.i_rr_arb_tree/p_0_in59_in                             |     32 | FDCE        |
+| u_xbar/gen_inputs[3].i_addr_dec_resp_mux/lb_reg[3]                                          |     32 | LUT2        |
+| u_xbar/gen_outputs[4].gen_rr_arb_tree.i_rr_arb_tree/p_0_in59_in                             |     31 | FDCE        |
+| u_xbar/gen_outputs[15].gen_rr_arb_tree.i_rr_arb_tree/p_0_in54_in                            |     31 | FDCE        |
+| u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/p_0_in54_in                            |     31 | FDCE        |
+| u_xbar/gen_outputs[7].gen_rr_arb_tree.i_rr_arb_tree/p_0_in59_in                             |     31 | FDCE        |
+| u_xbar/gen_outputs[5].gen_rr_arb_tree.i_rr_arb_tree/p_0_in59_in                             |     31 | FDCE        |
+| u_xbar/gen_outputs[15].gen_rr_arb_tree.i_rr_arb_tree/p_0_in59_in                            |     30 | FDCE        |
+| u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/p_0_in59_in                            |     30 | FDCE        |
+| u_xbar/gen_outputs[5].gen_rr_arb_tree.i_rr_arb_tree/p_0_in54_in                             |     29 | FDCE        |
+| u_xbar/gen_outputs[10].gen_rr_arb_tree.i_rr_arb_tree/p_0_in59_in                            |     29 | FDCE        |
+| u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/p_0_in59_in                            |     29 | FDCE        |
+| u_xbar/gen_outputs[7].gen_rr_arb_tree.i_rr_arb_tree/p_0_in54_in                             |     29 | FDCE        |
+| u_xbar/gen_outputs[11].gen_rr_arb_tree.i_rr_arb_tree/p_0_in59_in                            |     29 | FDCE        |
+| u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/p_0_in59_in                             |     29 | FDCE        |
+| u_xbar/gen_outputs[9].gen_rr_arb_tree.i_rr_arb_tree/p_0_in54_in                             |     29 | FDCE        |
+| u_xbar/gen_outputs[14].gen_rr_arb_tree.i_rr_arb_tree/p_0_in59_in                            |     29 | FDCE        |
+| u_xbar/gen_outputs[4].gen_rr_arb_tree.i_rr_arb_tree/p_0_in54_in                             |     29 | FDCE        |
+| u_xbar/gen_outputs[15].gen_rr_arb_tree.i_rr_arb_tree/Q[0]                                   |     28 | FDCE        |
+| u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/Q[0]                                   |     28 | FDCE        |
+| u_xbar/gen_outputs[1].gen_rr_arb_tree.i_rr_arb_tree/p_0_in54_in                             |     28 | FDCE        |
+| u_xbar/gen_outputs[8].gen_rr_arb_tree.i_rr_arb_tree/p_0_in59_in                             |     28 | FDCE        |
+| u_xbar/gen_outputs[2].gen_rr_arb_tree.i_rr_arb_tree/p_0_in54_in                             |     28 | FDCE        |
+| u_xbar/gen_outputs[8].gen_rr_arb_tree.i_rr_arb_tree/p_0_in54_in                             |     28 | FDCE        |
+| u_xbar/gen_inputs[6].i_addr_dec_resp_mux/lb_reg[19]                                         |     28 | LUT2        |
+| u_xbar/gen_outputs[6].gen_rr_arb_tree.i_rr_arb_tree/p_0_in54_in                             |     28 | FDCE        |
+| u_xbar/gen_inputs[8].i_addr_dec_resp_mux/lb_reg[35]                                         |     27 | LUT2        |
+| u_xbar/gen_inputs[7].i_addr_dec_resp_mux/lb_reg[19]                                         |     27 | LUT2        |
+| u_xbar/gen_outputs[6].gen_rr_arb_tree.i_rr_arb_tree/p_0_in59_in                             |     27 | FDCE        |
+| u_xbar/gen_outputs[4].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q_reg[0]_0[0] |     27 | FDCE        |
+| u_xbar/gen_inputs[9].i_addr_dec_resp_mux/lb_reg[20]                                         |     27 | LUT2        |
+| u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/p_0_in59_in                             |     27 | FDCE        |
+| u_xbar/gen_outputs[5].gen_rr_arb_tree.i_rr_arb_tree/Q[0]                                    |     26 | FDCE        |
+| u_xbar/gen_inputs[6].i_addr_dec_resp_mux/lb_reg[25]                                         |     26 | LUT2        |
+| u_xbar/gen_inputs[7].i_addr_dec_resp_mux/xbar_gnt[0]                                        |     26 | LUT6        |
+| u_xbar/gen_outputs[9].gen_rr_arb_tree.i_rr_arb_tree/Q[0]                                    |     26 | FDCE        |
+| u_xbar/gen_outputs[7].gen_rr_arb_tree.i_rr_arb_tree/Q[0]                                    |     26 | FDCE        |
+| u_xbar/gen_outputs[1].gen_rr_arb_tree.i_rr_arb_tree/p_0_in59_in                             |     26 | FDCE        |
+| u_xbar/gen_inputs[6].i_addr_dec_resp_mux/xbar_gnt[0]                                        |     25 | LUT6        |
+| u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/Q[0]                                   |     25 | FDCE        |
+| u_xbar/gen_outputs[14].gen_rr_arb_tree.i_rr_arb_tree/Q[0]                                   |     25 | FDCE        |
+| u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/p_0_in54_in                             |     24 | FDCE        |
+| u_xbar/gen_inputs[8].i_addr_dec_resp_mux/xbar_gnt[0]                                        |     24 | LUT6        |
+| u_xbar/gen_outputs[12].gen_rr_arb_tree.i_rr_arb_tree/p_0_in54_in                            |     24 | FDCE        |
+| u_xbar/gen_outputs[2].gen_rr_arb_tree.i_rr_arb_tree/p_0_in59_in                             |     24 | FDCE        |
+| u_xbar/gen_inputs[8].i_addr_dec_resp_mux/lb_reg[2]                                          |     24 | LUT2        |
+| u_xbar/gen_outputs[11].gen_rr_arb_tree.i_rr_arb_tree/p_0_in54_in                            |     24 | FDCE        |
+| u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/p_0_in54_in                             |     24 | FDCE        |
+| u_xbar/gen_outputs[14].gen_rr_arb_tree.i_rr_arb_tree/p_0_in54_in                            |     24 | FDCE        |
+| u_xbar/gen_outputs[8].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q_reg_n_0_[0] |     24 | FDCE        |
+| u_xbar/gen_outputs[6].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q_reg_n_0_[0] |     24 | FDCE        |
+| u_xbar/gen_outputs[10].gen_rr_arb_tree.i_rr_arb_tree/p_0_in54_in                            |     24 | FDCE        |
+| u_xbar/gen_outputs[1].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q_reg_n_0_[0] |     23 | FDCE        |
+| u_xbar/gen_outputs[11].gen_rr_arb_tree.i_rr_arb_tree/p_0_in                                 |     23 | FDCE        |
+| u_xbar/gen_outputs[5].gen_rr_arb_tree.i_rr_arb_tree/p_0_in                                  |     23 | FDCE        |
+| pend_reg_n_0_[2]                                                                            |     23 | FDRE        |
+| u_xbar/gen_outputs[11].gen_rr_arb_tree.i_rr_arb_tree/Q[0]                                   |     23 | FDCE        |
+| u_xbar/gen_outputs[10].gen_rr_arb_tree.i_rr_arb_tree/p_0_in                                 |     23 | FDCE        |
+| u_xbar/gen_outputs[8].gen_rr_arb_tree.i_rr_arb_tree/p_0_in                                  |     23 | FDCE        |
+| u_xbar/gen_outputs[7].gen_rr_arb_tree.i_rr_arb_tree/p_0_in                                  |     23 | FDCE        |
+| u_xbar/gen_outputs[9].gen_rr_arb_tree.i_rr_arb_tree/p_0_in                                  |     23 | FDCE        |
+| u_xbar/gen_outputs[15].gen_rr_arb_tree.i_rr_arb_tree/p_0_in                                 |     23 | FDCE        |
+| u_xbar/gen_outputs[14].gen_rr_arb_tree.i_rr_arb_tree/p_0_in                                 |     23 | FDCE        |
+| u_xbar/gen_outputs[4].gen_rr_arb_tree.i_rr_arb_tree/p_0_in                                  |     23 | FDCE        |
+| u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q_reg_n_0_[0] |     23 | FDCE        |
+| u_xbar/gen_inputs[4].i_addr_dec_resp_mux/xbar_gnt[0]                                        |     23 | LUT6        |
+| u_xbar/gen_inputs[9].i_addr_dec_resp_mux/xbar_gnt[0]                                        |     23 | LUT6        |
+| u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q_reg_n_0_[0] |     23 | FDCE        |
+| u_xbar/gen_outputs[6].gen_rr_arb_tree.i_rr_arb_tree/p_0_in                                  |     23 | FDCE        |
+| u_xbar/gen_outputs[2].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q_reg_n_0_[0] |     23 | FDCE        |
+| u_xbar/gen_inputs[0].i_addr_dec_resp_mux/xbar_gnt[0]                                        |     22 | LUT6        |
++---------------------------------------------------------------------------------------------+--------+-------------+
+
+

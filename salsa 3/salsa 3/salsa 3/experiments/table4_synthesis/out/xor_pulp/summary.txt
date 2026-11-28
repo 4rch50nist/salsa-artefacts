@@ -1,0 +1,8 @@
+XOR + PULP baseline (xor_fen_top), out of context on xc7z020clg400-3, Vivado 2026.1
+Clock period      : 8.000 ns
+Timing            : MET
+  overall         : WNS 0.080  TNS 0.000  WHS 0.148  THS 0.000
+Critical delay    : 7.920 ns
+Fmax              : 126.3 MHz
+Resources         : LUT 1964 (slice LUTs 1740)  FF 444  BRAM 0  DSP 0
+Power (vectorless): total 0.112 W  dynamic 0.009 W  static 0.103 W

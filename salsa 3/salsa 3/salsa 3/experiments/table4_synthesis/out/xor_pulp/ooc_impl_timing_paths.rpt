@@ -1,0 +1,1234 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Design       : xor_fen_top
+| Device       : 7z020-clg400
+| Speed File   : -3  PRODUCTION 1.12 2019-11-22
+| Design State : Routed
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             0.080ns  (required time - arrival time)
+  Source:                 tv_reg_rep/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[169]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.695ns  (logic 1.284ns (16.686%)  route 6.411ns (83.314%))
+  Logic Levels:           8  (LUT2=1 LUT5=2 LUT6=5)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+    SLICE_X53Y88         FDRE                                         r  tv_reg_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y88         FDRE (Prop_fdre_C_Q)         0.341     1.045 r  tv_reg_rep/Q
+                         net (fo=122, routed)         0.776     1.821    u_xbar/gen_inputs[3].i_addr_dec_resp_mux/iss_valid_i_176_0
+    SLICE_X51Y84         LUT2 (Prop_lut2_I1_O)        0.111     1.932 r  u_xbar/gen_inputs[3].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q[2]_i_7/O
+                         net (fo=35, routed)          1.206     3.139    u_xbar/gen_inputs[8].i_addr_dec_resp_mux/iss_bank_set[173]_i_25[0]
+    SLICE_X61Y98         LUT6 (Prop_lut6_I3_O)        0.247     3.386 r  u_xbar/gen_inputs[8].i_addr_dec_resp_mux/iss_valid_i_160/O
+                         net (fo=8, routed)           0.547     3.933    u_xbar/gen_outputs[10].gen_rr_arb_tree.i_rr_arb_tree/p_31_in
+    SLICE_X62Y98         LUT6 (Prop_lut6_I2_O)        0.097     4.030 f  u_xbar/gen_outputs[10].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_45/O
+                         net (fo=2, routed)           0.591     4.620    u_xbar/gen_inputs[10].i_addr_dec_resp_mux/p_89_in_13
+    SLICE_X60Y97         LUT6 (Prop_lut6_I2_O)        0.097     4.717 f  u_xbar/gen_inputs[10].i_addr_dec_resp_mux/pend[10]_i_5/O
+                         net (fo=3, routed)           0.904     5.621    u_xbar/gen_inputs[10].i_addr_dec_resp_mux/tv_reg_rep__0
+    SLICE_X53Y94         LUT6 (Prop_lut6_I2_O)        0.097     5.718 f  u_xbar/gen_inputs[10].i_addr_dec_resp_mux/pend[10]_i_2/O
+                         net (fo=22, routed)          0.744     6.462    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[2]
+    SLICE_X49Y91         LUT6 (Prop_lut6_I1_O)        0.097     6.559 f  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[172]_i_2/O
+                         net (fo=5, routed)           0.734     7.293    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/ls_reg[140]_rep
+    SLICE_X46Y89         LUT5 (Prop_lut5_I0_O)        0.097     7.390 f  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[169]_i_2/O
+                         net (fo=1, routed)           0.492     7.883    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set_reg[169]
+    SLICE_X46Y89         LUT5 (Prop_lut5_I4_O)        0.100     7.983 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[169]_i_1/O
+                         net (fo=1, routed)           0.417     8.399    grant_bank_set[169]
+    SLICE_X46Y89         FDRE                                         r  iss_bank_set_reg[169]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+    SLICE_X46Y89         FDRE                                         r  iss_bank_set_reg[169]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+    SLICE_X46Y89         FDRE (Setup_fdre_C_D)       -0.154     8.479    iss_bank_set_reg[169]
+  -------------------------------------------------------------------
+                         required time                          8.479    <hidden>
+                         arrival time                          -8.399    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.080    <hidden>
+
+Slack (MET) :             0.308ns  (required time - arrival time)
+  Source:                 pend_reg[5]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            tv_reg_rep__0/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.573ns  (logic 1.117ns (14.751%)  route 6.456ns (85.249%))
+  Logic Levels:           8  (LUT4=2 LUT6=6)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+    SLICE_X51Y86         FDRE                                         r  pend_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X51Y86         FDRE (Prop_fdre_C_Q)         0.341     1.045 r  pend_reg[5]/Q
+                         net (fo=20, routed)          0.977     2.022    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_last_reg[5]
+    SLICE_X55Y84         LUT6 (Prop_lut6_I1_O)        0.097     2.119 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_13/O
+                         net (fo=5, routed)           0.855     2.975    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/ma_req[5]_5[0]
+    SLICE_X58Y85         LUT6 (Prop_lut6_I0_O)        0.097     3.072 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_7/O
+                         net (fo=9, routed)           0.664     3.736    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/p_30_in
+    SLICE_X58Y85         LUT6 (Prop_lut6_I1_O)        0.097     3.833 f  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_85/O
+                         net (fo=2, routed)           0.706     4.539    u_xbar/gen_inputs[2].i_addr_dec_resp_mux/p_68_in
+    SLICE_X56Y87         LUT6 (Prop_lut6_I1_O)        0.097     4.636 f  u_xbar/gen_inputs[2].i_addr_dec_resp_mux/iss_valid_i_20/O
+                         net (fo=3, routed)           1.040     5.676    u_xbar/gen_inputs[2].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[2]
+    SLICE_X51Y91         LUT6 (Prop_lut6_I0_O)        0.097     5.773 f  u_xbar/gen_inputs[2].i_addr_dec_resp_mux/iss_valid_i_6/O
+                         net (fo=20, routed)          0.868     6.641    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[2]
+    SLICE_X51Y85         LUT4 (Prop_lut4_I0_O)        0.097     6.738 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/q_ready_INST_0_i_2/O
+                         net (fo=1, routed)           0.612     7.350    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/q_ready_INST_0_i_2_n_0
+    SLICE_X51Y85         LUT6 (Prop_lut6_I0_O)        0.097     7.447 f  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/q_ready_INST_0_i_1/O
+                         net (fo=5, routed)           0.512     7.959    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/pend_reg[2]
+    SLICE_X52Y88         LUT4 (Prop_lut4_I2_O)        0.097     8.056 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/tv_rep_i_1__0/O
+                         net (fo=1, routed)           0.220     8.277    u_xbar_n_3
+    SLICE_X52Y88         FDRE                                         r  tv_reg_rep__0/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+    SLICE_X52Y88         FDRE                                         r  tv_reg_rep__0/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+    SLICE_X52Y88         FDRE (Setup_fdre_C_D)       -0.049     8.584    tv_reg_rep__0
+  -------------------------------------------------------------------
+                         required time                          8.584    <hidden>
+                         arrival time                          -8.277    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.308    <hidden>
+
+Slack (MET) :             0.420ns  (required time - arrival time)
+  Source:                 tv_reg_rep/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[40]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.539ns  (logic 1.441ns (19.114%)  route 6.098ns (80.886%))
+  Logic Levels:           8  (LUT3=1 LUT4=3 LUT6=4)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+    SLICE_X53Y88         FDRE                                         r  tv_reg_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y88         FDRE (Prop_fdre_C_Q)         0.341     1.045 f  tv_reg_rep/Q
+                         net (fo=122, routed)         1.419     2.464    u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q_reg[0]_0
+    SLICE_X56Y96         LUT6 (Prop_lut6_I0_O)        0.097     2.561 f  u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_6__12/O
+                         net (fo=8, routed)           0.602     3.163    u_xbar/gen_inputs[6].i_addr_dec_resp_mux/ma_req[1]_1[0]
+    SLICE_X57Y95         LUT4 (Prop_lut4_I0_O)        0.097     3.260 f  u_xbar/gen_inputs[6].i_addr_dec_resp_mux/iss_valid_i_148/O
+                         net (fo=15, routed)          0.660     3.920    u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/p_31_in
+    SLICE_X59Y95         LUT6 (Prop_lut6_I1_O)        0.097     4.017 r  u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/pend[8]_i_13/O
+                         net (fo=1, routed)           0.563     4.580    u_xbar/gen_inputs[8].i_addr_dec_resp_mux/sl_gnt[13]_47[0]
+    SLICE_X58Y94         LUT6 (Prop_lut6_I0_O)        0.097     4.677 r  u_xbar/gen_inputs[8].i_addr_dec_resp_mux/pend[8]_i_4/O
+                         net (fo=2, routed)           0.892     5.569    u_xbar/gen_inputs[8].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[3]_0
+    SLICE_X50Y94         LUT6 (Prop_lut6_I1_O)        0.097     5.666 r  u_xbar/gen_inputs[8].i_addr_dec_resp_mux/pend[8]_i_2/O
+                         net (fo=24, routed)          0.929     6.595    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[0]
+    SLICE_X42Y86         LUT3 (Prop_lut3_I2_O)        0.115     6.710 f  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[32]_i_2/O
+                         net (fo=12, routed)          0.593     7.303    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set_reg[32]
+    SLICE_X43Y84         LUT4 (Prop_lut4_I1_O)        0.253     7.556 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[46]_i_4/O
+                         net (fo=4, routed)           0.440     7.996    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/lb_reg[20]_4
+    SLICE_X43Y83         LUT4 (Prop_lut4_I1_O)        0.247     8.243 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[40]_i_1/O
+                         net (fo=1, routed)           0.000     8.243    grant_bank_set[40]
+    SLICE_X43Y83         FDRE                                         r  iss_bank_set_reg[40]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+    SLICE_X43Y83         FDRE                                         r  iss_bank_set_reg[40]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+    SLICE_X43Y83         FDRE (Setup_fdre_C_D)        0.030     8.663    iss_bank_set_reg[40]
+  -------------------------------------------------------------------
+                         required time                          8.663    <hidden>
+                         arrival time                          -8.243    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.420    <hidden>
+
+Slack (MET) :             0.463ns  (required time - arrival time)
+  Source:                 tv_reg_rep/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[46]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.498ns  (logic 1.441ns (19.217%)  route 6.057ns (80.783%))
+  Logic Levels:           8  (LUT3=1 LUT4=2 LUT5=1 LUT6=4)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+    SLICE_X53Y88         FDRE                                         r  tv_reg_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y88         FDRE (Prop_fdre_C_Q)         0.341     1.045 f  tv_reg_rep/Q
+                         net (fo=122, routed)         1.419     2.464    u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q_reg[0]_0
+    SLICE_X56Y96         LUT6 (Prop_lut6_I0_O)        0.097     2.561 f  u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_6__12/O
+                         net (fo=8, routed)           0.602     3.163    u_xbar/gen_inputs[6].i_addr_dec_resp_mux/ma_req[1]_1[0]
+    SLICE_X57Y95         LUT4 (Prop_lut4_I0_O)        0.097     3.260 f  u_xbar/gen_inputs[6].i_addr_dec_resp_mux/iss_valid_i_148/O
+                         net (fo=15, routed)          0.660     3.920    u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/p_31_in
+    SLICE_X59Y95         LUT6 (Prop_lut6_I1_O)        0.097     4.017 r  u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/pend[8]_i_13/O
+                         net (fo=1, routed)           0.563     4.580    u_xbar/gen_inputs[8].i_addr_dec_resp_mux/sl_gnt[13]_47[0]
+    SLICE_X58Y94         LUT6 (Prop_lut6_I0_O)        0.097     4.677 r  u_xbar/gen_inputs[8].i_addr_dec_resp_mux/pend[8]_i_4/O
+                         net (fo=2, routed)           0.892     5.569    u_xbar/gen_inputs[8].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[3]_0
+    SLICE_X50Y94         LUT6 (Prop_lut6_I1_O)        0.097     5.666 r  u_xbar/gen_inputs[8].i_addr_dec_resp_mux/pend[8]_i_2/O
+                         net (fo=24, routed)          0.929     6.595    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[0]
+    SLICE_X42Y86         LUT3 (Prop_lut3_I2_O)        0.115     6.710 f  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[32]_i_2/O
+                         net (fo=12, routed)          0.593     7.303    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set_reg[32]
+    SLICE_X43Y84         LUT4 (Prop_lut4_I1_O)        0.253     7.556 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[46]_i_4/O
+                         net (fo=4, routed)           0.399     7.955    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set_reg[46]_0
+    SLICE_X43Y83         LUT5 (Prop_lut5_I2_O)        0.247     8.202 r  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[46]_i_1/O
+                         net (fo=1, routed)           0.000     8.202    u_xbar_n_166
+    SLICE_X43Y83         FDRE                                         r  iss_bank_set_reg[46]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+    SLICE_X43Y83         FDRE                                         r  iss_bank_set_reg[46]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+    SLICE_X43Y83         FDRE (Setup_fdre_C_D)        0.032     8.665    iss_bank_set_reg[46]
+  -------------------------------------------------------------------
+                         required time                          8.665    <hidden>
+                         arrival time                          -8.202    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.463    <hidden>
+
+Slack (MET) :             0.475ns  (required time - arrival time)
+  Source:                 tv_reg_rep/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[76]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.487ns  (logic 1.425ns (19.034%)  route 6.062ns (80.966%))
+  Logic Levels:           8  (LUT2=1 LUT4=2 LUT5=1 LUT6=4)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+    SLICE_X53Y88         FDRE                                         r  tv_reg_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y88         FDRE (Prop_fdre_C_Q)         0.341     1.045 f  tv_reg_rep/Q
+                         net (fo=122, routed)         1.419     2.464    u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q_reg[0]_0
+    SLICE_X56Y96         LUT6 (Prop_lut6_I0_O)        0.097     2.561 f  u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_6__12/O
+                         net (fo=8, routed)           0.602     3.163    u_xbar/gen_inputs[6].i_addr_dec_resp_mux/ma_req[1]_1[0]
+    SLICE_X57Y95         LUT4 (Prop_lut4_I0_O)        0.097     3.260 f  u_xbar/gen_inputs[6].i_addr_dec_resp_mux/iss_valid_i_148/O
+                         net (fo=15, routed)          0.660     3.920    u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/p_31_in
+    SLICE_X59Y95         LUT6 (Prop_lut6_I1_O)        0.097     4.017 r  u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/pend[8]_i_13/O
+                         net (fo=1, routed)           0.563     4.580    u_xbar/gen_inputs[8].i_addr_dec_resp_mux/sl_gnt[13]_47[0]
+    SLICE_X58Y94         LUT6 (Prop_lut6_I0_O)        0.097     4.677 r  u_xbar/gen_inputs[8].i_addr_dec_resp_mux/pend[8]_i_4/O
+                         net (fo=2, routed)           0.892     5.569    u_xbar/gen_inputs[8].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[3]_0
+    SLICE_X50Y94         LUT6 (Prop_lut6_I1_O)        0.097     5.666 r  u_xbar/gen_inputs[8].i_addr_dec_resp_mux/pend[8]_i_2/O
+                         net (fo=24, routed)          0.778     6.443    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[0]
+    SLICE_X39Y86         LUT5 (Prop_lut5_I1_O)        0.105     6.548 r  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[75]_i_3/O
+                         net (fo=3, routed)           0.544     7.093    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set_reg[75]
+    SLICE_X39Y83         LUT2 (Prop_lut2_I1_O)        0.255     7.348 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[80]_i_2/O
+                         net (fo=4, routed)           0.604     7.952    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/lb_reg[30]_rep_0
+    SLICE_X40Y83         LUT4 (Prop_lut4_I0_O)        0.239     8.191 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[76]_i_1/O
+                         net (fo=1, routed)           0.000     8.191    grant_bank_set[76]
+    SLICE_X40Y83         FDRE                                         r  iss_bank_set_reg[76]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+    SLICE_X40Y83         FDRE                                         r  iss_bank_set_reg[76]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+    SLICE_X40Y83         FDRE (Setup_fdre_C_D)        0.032     8.665    iss_bank_set_reg[76]
+  -------------------------------------------------------------------
+                         required time                          8.665    <hidden>
+                         arrival time                          -8.191    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.475    <hidden>
+
+Slack (MET) :             0.483ns  (required time - arrival time)
+  Source:                 tv_reg_rep/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[75]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.476ns  (logic 1.414ns (18.913%)  route 6.062ns (81.087%))
+  Logic Levels:           8  (LUT3=1 LUT5=2 LUT6=5)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+    SLICE_X53Y88         FDRE                                         r  tv_reg_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y88         FDRE (Prop_fdre_C_Q)         0.341     1.045 r  tv_reg_rep/Q
+                         net (fo=122, routed)         1.166     2.211    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q_reg[0]_0
+    SLICE_X58Y84         LUT6 (Prop_lut6_I0_O)        0.097     2.308 r  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_13__2/O
+                         net (fo=5, routed)           0.758     3.066    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/ma_req[5]_5[3]
+    SLICE_X60Y85         LUT6 (Prop_lut6_I0_O)        0.097     3.163 r  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_7__2/O
+                         net (fo=7, routed)           0.623     3.785    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/p_30_in
+    SLICE_X61Y86         LUT6 (Prop_lut6_I1_O)        0.097     3.882 f  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_34/O
+                         net (fo=2, routed)           0.554     4.437    u_xbar/gen_inputs[11].i_addr_dec_resp_mux/p_89_in
+    SLICE_X60Y88         LUT6 (Prop_lut6_I2_O)        0.097     4.534 f  u_xbar/gen_inputs[11].i_addr_dec_resp_mux/iss_valid_i_8/O
+                         net (fo=3, routed)           1.066     5.600    u_xbar/gen_inputs[11].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[3]
+    SLICE_X50Y93         LUT6 (Prop_lut6_I0_O)        0.097     5.697 f  u_xbar/gen_inputs[11].i_addr_dec_resp_mux/iss_valid_i_4/O
+                         net (fo=18, routed)          0.734     6.431    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[3]
+    SLICE_X39Y85         LUT5 (Prop_lut5_I0_O)        0.104     6.535 f  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[78]_i_4/O
+                         net (fo=4, routed)           0.603     7.138    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[78]_i_4_n_0
+    SLICE_X39Y84         LUT3 (Prop_lut3_I0_O)        0.245     7.383 f  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[76]_i_2/O
+                         net (fo=2, routed)           0.558     7.941    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set_reg[75]_0
+    SLICE_X39Y83         LUT5 (Prop_lut5_I4_O)        0.239     8.180 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[75]_i_1/O
+                         net (fo=1, routed)           0.000     8.180    grant_bank_set[75]
+    SLICE_X39Y83         FDRE                                         r  iss_bank_set_reg[75]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+    SLICE_X39Y83         FDRE                                         r  iss_bank_set_reg[75]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+    SLICE_X39Y83         FDRE (Setup_fdre_C_D)        0.030     8.663    iss_bank_set_reg[75]
+  -------------------------------------------------------------------
+                         required time                          8.663    <hidden>
+                         arrival time                          -8.180    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.483    <hidden>
+
+Slack (MET) :             0.493ns  (required time - arrival time)
+  Source:                 tv_reg_rep/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_en_reg[11]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.506ns  (logic 1.117ns (14.882%)  route 6.389ns (85.118%))
+  Logic Levels:           8  (LUT2=1 LUT4=1 LUT5=2 LUT6=4)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+    SLICE_X53Y88         FDRE                                         r  tv_reg_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y88         FDRE (Prop_fdre_C_Q)         0.341     1.045 f  tv_reg_rep/Q
+                         net (fo=122, routed)         1.419     2.464    u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q_reg[0]_0
+    SLICE_X56Y96         LUT6 (Prop_lut6_I0_O)        0.097     2.561 f  u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_6__12/O
+                         net (fo=8, routed)           0.602     3.163    u_xbar/gen_inputs[6].i_addr_dec_resp_mux/ma_req[1]_1[0]
+    SLICE_X57Y95         LUT4 (Prop_lut4_I0_O)        0.097     3.260 f  u_xbar/gen_inputs[6].i_addr_dec_resp_mux/iss_valid_i_148/O
+                         net (fo=15, routed)          0.660     3.920    u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/p_31_in
+    SLICE_X59Y95         LUT6 (Prop_lut6_I1_O)        0.097     4.017 r  u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/pend[8]_i_13/O
+                         net (fo=1, routed)           0.563     4.580    u_xbar/gen_inputs[8].i_addr_dec_resp_mux/sl_gnt[13]_47[0]
+    SLICE_X58Y94         LUT6 (Prop_lut6_I0_O)        0.097     4.677 r  u_xbar/gen_inputs[8].i_addr_dec_resp_mux/pend[8]_i_4/O
+                         net (fo=2, routed)           0.892     5.569    u_xbar/gen_inputs[8].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[3]_0
+    SLICE_X50Y94         LUT6 (Prop_lut6_I1_O)        0.097     5.666 r  u_xbar/gen_inputs[8].i_addr_dec_resp_mux/pend[8]_i_2/O
+                         net (fo=24, routed)          0.891     6.557    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[0]
+    SLICE_X38Y84         LUT5 (Prop_lut5_I2_O)        0.097     6.654 r  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[142]_i_4/O
+                         net (fo=7, routed)           0.811     7.466    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/lb_reg[35]_0
+    SLICE_X39Y83         LUT5 (Prop_lut5_I0_O)        0.097     7.563 f  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[11]_i_3/O
+                         net (fo=7, routed)           0.550     8.113    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set_reg[132]
+    SLICE_X42Y85         LUT2 (Prop_lut2_I1_O)        0.097     8.210 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[11]_i_1/O
+                         net (fo=1, routed)           0.000     8.210    grant_bank_en[11]
+    SLICE_X42Y85         FDRE                                         r  iss_bank_en_reg[11]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+    SLICE_X42Y85         FDRE                                         r  iss_bank_en_reg[11]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+    SLICE_X42Y85         FDRE (Setup_fdre_C_D)        0.069     8.702    iss_bank_en_reg[11]
+  -------------------------------------------------------------------
+                         required time                          8.702    <hidden>
+                         arrival time                          -8.210    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.493    <hidden>
+
+Slack (MET) :             0.493ns  (required time - arrival time)
+  Source:                 tv_reg_rep/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[80]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.501ns  (logic 1.439ns (19.185%)  route 6.062ns (80.815%))
+  Logic Levels:           8  (LUT2=1 LUT3=1 LUT4=1 LUT5=1 LUT6=4)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+    SLICE_X53Y88         FDRE                                         r  tv_reg_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y88         FDRE (Prop_fdre_C_Q)         0.341     1.045 f  tv_reg_rep/Q
+                         net (fo=122, routed)         1.419     2.464    u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q_reg[0]_0
+    SLICE_X56Y96         LUT6 (Prop_lut6_I0_O)        0.097     2.561 f  u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_6__12/O
+                         net (fo=8, routed)           0.602     3.163    u_xbar/gen_inputs[6].i_addr_dec_resp_mux/ma_req[1]_1[0]
+    SLICE_X57Y95         LUT4 (Prop_lut4_I0_O)        0.097     3.260 f  u_xbar/gen_inputs[6].i_addr_dec_resp_mux/iss_valid_i_148/O
+                         net (fo=15, routed)          0.660     3.920    u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/p_31_in
+    SLICE_X59Y95         LUT6 (Prop_lut6_I1_O)        0.097     4.017 r  u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/pend[8]_i_13/O
+                         net (fo=1, routed)           0.563     4.580    u_xbar/gen_inputs[8].i_addr_dec_resp_mux/sl_gnt[13]_47[0]
+    SLICE_X58Y94         LUT6 (Prop_lut6_I0_O)        0.097     4.677 r  u_xbar/gen_inputs[8].i_addr_dec_resp_mux/pend[8]_i_4/O
+                         net (fo=2, routed)           0.892     5.569    u_xbar/gen_inputs[8].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[3]_0
+    SLICE_X50Y94         LUT6 (Prop_lut6_I1_O)        0.097     5.666 r  u_xbar/gen_inputs[8].i_addr_dec_resp_mux/pend[8]_i_2/O
+                         net (fo=24, routed)          0.778     6.443    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[0]
+    SLICE_X39Y86         LUT5 (Prop_lut5_I1_O)        0.105     6.548 r  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[75]_i_3/O
+                         net (fo=3, routed)           0.544     7.093    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set_reg[75]
+    SLICE_X39Y83         LUT2 (Prop_lut2_I1_O)        0.255     7.348 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[80]_i_2/O
+                         net (fo=4, routed)           0.604     7.952    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/lb_reg[30]_rep_0
+    SLICE_X40Y83         LUT3 (Prop_lut3_I0_O)        0.253     8.205 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[80]_i_1/O
+                         net (fo=1, routed)           0.000     8.205    u_xbar_n_132
+    SLICE_X40Y83         FDRE                                         r  iss_bank_set_reg[80]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+    SLICE_X40Y83         FDRE                                         r  iss_bank_set_reg[80]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+    SLICE_X40Y83         FDRE (Setup_fdre_C_D)        0.064     8.697    iss_bank_set_reg[80]
+  -------------------------------------------------------------------
+                         required time                          8.697    <hidden>
+                         arrival time                          -8.205    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.493    <hidden>
+
+Slack (MET) :             0.493ns  (required time - arrival time)
+  Source:                 pend_reg[5]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            tv_reg/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.466ns  (logic 1.117ns (14.961%)  route 6.349ns (85.039%))
+  Logic Levels:           8  (LUT4=2 LUT6=6)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+    SLICE_X51Y86         FDRE                                         r  pend_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X51Y86         FDRE (Prop_fdre_C_Q)         0.341     1.045 r  pend_reg[5]/Q
+                         net (fo=20, routed)          0.977     2.022    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_last_reg[5]
+    SLICE_X55Y84         LUT6 (Prop_lut6_I1_O)        0.097     2.119 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_13/O
+                         net (fo=5, routed)           0.855     2.975    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/ma_req[5]_5[0]
+    SLICE_X58Y85         LUT6 (Prop_lut6_I0_O)        0.097     3.072 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_7/O
+                         net (fo=9, routed)           0.664     3.736    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/p_30_in
+    SLICE_X58Y85         LUT6 (Prop_lut6_I1_O)        0.097     3.833 f  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_85/O
+                         net (fo=2, routed)           0.706     4.539    u_xbar/gen_inputs[2].i_addr_dec_resp_mux/p_68_in
+    SLICE_X56Y87         LUT6 (Prop_lut6_I1_O)        0.097     4.636 f  u_xbar/gen_inputs[2].i_addr_dec_resp_mux/iss_valid_i_20/O
+                         net (fo=3, routed)           1.040     5.676    u_xbar/gen_inputs[2].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[2]
+    SLICE_X51Y91         LUT6 (Prop_lut6_I0_O)        0.097     5.773 f  u_xbar/gen_inputs[2].i_addr_dec_resp_mux/iss_valid_i_6/O
+                         net (fo=20, routed)          0.868     6.641    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[2]
+    SLICE_X51Y85         LUT4 (Prop_lut4_I0_O)        0.097     6.738 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/q_ready_INST_0_i_2/O
+                         net (fo=1, routed)           0.612     7.350    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/q_ready_INST_0_i_2_n_0
+    SLICE_X51Y85         LUT6 (Prop_lut6_I0_O)        0.097     7.447 f  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/q_ready_INST_0_i_1/O
+                         net (fo=5, routed)           0.626     8.073    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/pend_reg[2]
+    SLICE_X52Y88         LUT4 (Prop_lut4_I2_O)        0.097     8.170 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/tv_i_1/O
+                         net (fo=1, routed)           0.000     8.170    u_xbar_n_0
+    SLICE_X52Y88         FDRE                                         r  tv_reg/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+    SLICE_X52Y88         FDRE                                         r  tv_reg/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+    SLICE_X52Y88         FDRE (Setup_fdre_C_D)        0.030     8.663    tv_reg
+  -------------------------------------------------------------------
+                         required time                          8.663    <hidden>
+                         arrival time                          -8.170    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.493    <hidden>
+
+Slack (MET) :             0.507ns  (required time - arrival time)
+  Source:                 tv_reg_rep/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[133]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.521ns  (logic 1.132ns (15.051%)  route 6.389ns (84.949%))
+  Logic Levels:           8  (LUT4=2 LUT5=2 LUT6=4)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+    SLICE_X53Y88         FDRE                                         r  tv_reg_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y88         FDRE (Prop_fdre_C_Q)         0.341     1.045 r  tv_reg_rep/Q
+                         net (fo=122, routed)         1.419     2.464    u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q_reg[0]_0
+    SLICE_X56Y96         LUT6 (Prop_lut6_I0_O)        0.097     2.561 r  u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_6__12/O
+                         net (fo=8, routed)           0.602     3.163    u_xbar/gen_inputs[6].i_addr_dec_resp_mux/ma_req[1]_1[0]
+    SLICE_X57Y95         LUT4 (Prop_lut4_I0_O)        0.097     3.260 r  u_xbar/gen_inputs[6].i_addr_dec_resp_mux/iss_valid_i_148/O
+                         net (fo=15, routed)          0.660     3.920    u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/p_31_in
+    SLICE_X59Y95         LUT6 (Prop_lut6_I1_O)        0.097     4.017 f  u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/pend[8]_i_13/O
+                         net (fo=1, routed)           0.563     4.580    u_xbar/gen_inputs[8].i_addr_dec_resp_mux/sl_gnt[13]_47[0]
+    SLICE_X58Y94         LUT6 (Prop_lut6_I0_O)        0.097     4.677 f  u_xbar/gen_inputs[8].i_addr_dec_resp_mux/pend[8]_i_4/O
+                         net (fo=2, routed)           0.892     5.569    u_xbar/gen_inputs[8].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[3]_0
+    SLICE_X50Y94         LUT6 (Prop_lut6_I1_O)        0.097     5.666 f  u_xbar/gen_inputs[8].i_addr_dec_resp_mux/pend[8]_i_2/O
+                         net (fo=24, routed)          0.891     6.557    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[0]
+    SLICE_X38Y84         LUT5 (Prop_lut5_I2_O)        0.097     6.654 f  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[142]_i_4/O
+                         net (fo=7, routed)           0.811     7.466    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/lb_reg[35]_0
+    SLICE_X39Y83         LUT5 (Prop_lut5_I0_O)        0.097     7.563 r  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[11]_i_3/O
+                         net (fo=7, routed)           0.550     8.113    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set_reg[132]
+    SLICE_X42Y85         LUT4 (Prop_lut4_I1_O)        0.112     8.225 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[133]_i_1/O
+                         net (fo=1, routed)           0.000     8.225    grant_bank_set[133]
+    SLICE_X42Y85         FDRE                                         r  iss_bank_set_reg[133]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+    SLICE_X42Y85         FDRE                                         r  iss_bank_set_reg[133]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+    SLICE_X42Y85         FDRE (Setup_fdre_C_D)        0.098     8.731    iss_bank_set_reg[133]
+  -------------------------------------------------------------------
+                         required time                          8.731    <hidden>
+                         arrival time                          -8.225    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.507    <hidden>
+
+Slack (MET) :             0.511ns  (required time - arrival time)
+  Source:                 tv_reg_rep/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[38]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.482ns  (logic 1.434ns (19.166%)  route 6.048ns (80.834%))
+  Logic Levels:           8  (LUT2=1 LUT3=1 LUT5=1 LUT6=5)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+    SLICE_X53Y88         FDRE                                         r  tv_reg_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y88         FDRE (Prop_fdre_C_Q)         0.341     1.045 r  tv_reg_rep/Q
+                         net (fo=122, routed)         0.776     1.821    u_xbar/gen_inputs[3].i_addr_dec_resp_mux/iss_valid_i_176_0
+    SLICE_X51Y84         LUT2 (Prop_lut2_I1_O)        0.111     1.932 r  u_xbar/gen_inputs[3].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q[2]_i_7/O
+                         net (fo=35, routed)          1.206     3.139    u_xbar/gen_inputs[8].i_addr_dec_resp_mux/iss_bank_set[173]_i_25[0]
+    SLICE_X61Y98         LUT6 (Prop_lut6_I3_O)        0.247     3.386 r  u_xbar/gen_inputs[8].i_addr_dec_resp_mux/iss_valid_i_160/O
+                         net (fo=8, routed)           0.547     3.933    u_xbar/gen_outputs[10].gen_rr_arb_tree.i_rr_arb_tree/p_31_in
+    SLICE_X62Y98         LUT6 (Prop_lut6_I2_O)        0.097     4.030 f  u_xbar/gen_outputs[10].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_45/O
+                         net (fo=2, routed)           0.591     4.620    u_xbar/gen_inputs[10].i_addr_dec_resp_mux/p_89_in_13
+    SLICE_X60Y97         LUT6 (Prop_lut6_I2_O)        0.097     4.717 f  u_xbar/gen_inputs[10].i_addr_dec_resp_mux/pend[10]_i_5/O
+                         net (fo=3, routed)           0.904     5.621    u_xbar/gen_inputs[10].i_addr_dec_resp_mux/tv_reg_rep__0
+    SLICE_X53Y94         LUT6 (Prop_lut6_I2_O)        0.097     5.718 f  u_xbar/gen_inputs[10].i_addr_dec_resp_mux/pend[10]_i_2/O
+                         net (fo=22, routed)          0.748     6.465    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[2]
+    SLICE_X44Y84         LUT5 (Prop_lut5_I2_O)        0.107     6.572 f  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[46]_i_5/O
+                         net (fo=5, routed)           0.645     7.218    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[46]_i_5_n_0
+    SLICE_X43Y83         LUT6 (Prop_lut6_I1_O)        0.240     7.458 f  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[3]_i_4/O
+                         net (fo=8, routed)           0.631     8.089    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set_reg[36]
+    SLICE_X44Y83         LUT3 (Prop_lut3_I2_O)        0.097     8.186 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[38]_i_1/O
+                         net (fo=1, routed)           0.000     8.186    grant_bank_set[38]
+    SLICE_X44Y83         FDRE                                         r  iss_bank_set_reg[38]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+    SLICE_X44Y83         FDRE                                         r  iss_bank_set_reg[38]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+    SLICE_X44Y83         FDRE (Setup_fdre_C_D)        0.064     8.697    iss_bank_set_reg[38]
+  -------------------------------------------------------------------
+                         required time                          8.697    <hidden>
+                         arrival time                          -8.186    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.511    <hidden>
+
+Slack (MET) :             0.517ns  (required time - arrival time)
+  Source:                 tv_reg_rep/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[132]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.481ns  (logic 1.117ns (14.930%)  route 6.364ns (85.070%))
+  Logic Levels:           8  (LUT4=1 LUT5=3 LUT6=4)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+    SLICE_X53Y88         FDRE                                         r  tv_reg_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y88         FDRE (Prop_fdre_C_Q)         0.341     1.045 r  tv_reg_rep/Q
+                         net (fo=122, routed)         1.419     2.464    u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q_reg[0]_0
+    SLICE_X56Y96         LUT6 (Prop_lut6_I0_O)        0.097     2.561 r  u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_6__12/O
+                         net (fo=8, routed)           0.602     3.163    u_xbar/gen_inputs[6].i_addr_dec_resp_mux/ma_req[1]_1[0]
+    SLICE_X57Y95         LUT4 (Prop_lut4_I0_O)        0.097     3.260 r  u_xbar/gen_inputs[6].i_addr_dec_resp_mux/iss_valid_i_148/O
+                         net (fo=15, routed)          0.660     3.920    u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/p_31_in
+    SLICE_X59Y95         LUT6 (Prop_lut6_I1_O)        0.097     4.017 f  u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/pend[8]_i_13/O
+                         net (fo=1, routed)           0.563     4.580    u_xbar/gen_inputs[8].i_addr_dec_resp_mux/sl_gnt[13]_47[0]
+    SLICE_X58Y94         LUT6 (Prop_lut6_I0_O)        0.097     4.677 f  u_xbar/gen_inputs[8].i_addr_dec_resp_mux/pend[8]_i_4/O
+                         net (fo=2, routed)           0.892     5.569    u_xbar/gen_inputs[8].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[3]_0
+    SLICE_X50Y94         LUT6 (Prop_lut6_I1_O)        0.097     5.666 f  u_xbar/gen_inputs[8].i_addr_dec_resp_mux/pend[8]_i_2/O
+                         net (fo=24, routed)          0.891     6.557    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[0]
+    SLICE_X38Y84         LUT5 (Prop_lut5_I2_O)        0.097     6.654 f  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[142]_i_4/O
+                         net (fo=7, routed)           0.811     7.466    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/lb_reg[35]_0
+    SLICE_X39Y83         LUT5 (Prop_lut5_I0_O)        0.097     7.563 r  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[11]_i_3/O
+                         net (fo=7, routed)           0.526     8.088    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set_reg[132]
+    SLICE_X42Y86         LUT5 (Prop_lut5_I1_O)        0.097     8.185 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[132]_i_1/O
+                         net (fo=1, routed)           0.000     8.185    grant_bank_set[132]
+    SLICE_X42Y86         FDRE                                         r  iss_bank_set_reg[132]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+    SLICE_X42Y86         FDRE                                         r  iss_bank_set_reg[132]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+    SLICE_X42Y86         FDRE (Setup_fdre_C_D)        0.069     8.702    iss_bank_set_reg[132]
+  -------------------------------------------------------------------
+                         required time                          8.702    <hidden>
+                         arrival time                          -8.185    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.517    <hidden>
+
+Slack (MET) :             0.524ns  (required time - arrival time)
+  Source:                 tv_reg_rep/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_en_reg[3]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.435ns  (logic 1.434ns (19.286%)  route 6.001ns (80.714%))
+  Logic Levels:           8  (LUT2=1 LUT4=1 LUT5=1 LUT6=5)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+    SLICE_X53Y88         FDRE                                         r  tv_reg_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y88         FDRE (Prop_fdre_C_Q)         0.341     1.045 f  tv_reg_rep/Q
+                         net (fo=122, routed)         0.776     1.821    u_xbar/gen_inputs[3].i_addr_dec_resp_mux/iss_valid_i_176_0
+    SLICE_X51Y84         LUT2 (Prop_lut2_I1_O)        0.111     1.932 f  u_xbar/gen_inputs[3].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q[2]_i_7/O
+                         net (fo=35, routed)          1.206     3.139    u_xbar/gen_inputs[8].i_addr_dec_resp_mux/iss_bank_set[173]_i_25[0]
+    SLICE_X61Y98         LUT6 (Prop_lut6_I3_O)        0.247     3.386 f  u_xbar/gen_inputs[8].i_addr_dec_resp_mux/iss_valid_i_160/O
+                         net (fo=8, routed)           0.547     3.933    u_xbar/gen_outputs[10].gen_rr_arb_tree.i_rr_arb_tree/p_31_in
+    SLICE_X62Y98         LUT6 (Prop_lut6_I2_O)        0.097     4.030 r  u_xbar/gen_outputs[10].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_45/O
+                         net (fo=2, routed)           0.591     4.620    u_xbar/gen_inputs[10].i_addr_dec_resp_mux/p_89_in_13
+    SLICE_X60Y97         LUT6 (Prop_lut6_I2_O)        0.097     4.717 r  u_xbar/gen_inputs[10].i_addr_dec_resp_mux/pend[10]_i_5/O
+                         net (fo=3, routed)           0.904     5.621    u_xbar/gen_inputs[10].i_addr_dec_resp_mux/tv_reg_rep__0
+    SLICE_X53Y94         LUT6 (Prop_lut6_I2_O)        0.097     5.718 r  u_xbar/gen_inputs[10].i_addr_dec_resp_mux/pend[10]_i_2/O
+                         net (fo=22, routed)          0.748     6.465    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[2]
+    SLICE_X44Y84         LUT5 (Prop_lut5_I2_O)        0.107     6.572 r  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[46]_i_5/O
+                         net (fo=5, routed)           0.645     7.218    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[46]_i_5_n_0
+    SLICE_X43Y83         LUT6 (Prop_lut6_I1_O)        0.240     7.458 r  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[3]_i_4/O
+                         net (fo=8, routed)           0.585     8.042    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set_reg[36]
+    SLICE_X45Y83         LUT4 (Prop_lut4_I2_O)        0.097     8.139 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[3]_i_1/O
+                         net (fo=1, routed)           0.000     8.139    grant_bank_en[3]
+    SLICE_X45Y83         FDRE                                         r  iss_bank_en_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+    SLICE_X45Y83         FDRE                                         r  iss_bank_en_reg[3]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+    SLICE_X45Y83         FDRE (Setup_fdre_C_D)        0.030     8.663    iss_bank_en_reg[3]
+  -------------------------------------------------------------------
+                         required time                          8.663    <hidden>
+                         arrival time                          -8.139    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.524    <hidden>
+
+Slack (MET) :             0.528ns  (required time - arrival time)
+  Source:                 pend_reg[5]/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[99]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.466ns  (logic 1.269ns (16.998%)  route 6.197ns (83.002%))
+  Logic Levels:           8  (LUT3=1 LUT5=1 LUT6=6)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+    SLICE_X51Y86         FDRE                                         r  pend_reg[5]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X51Y86         FDRE (Prop_fdre_C_Q)         0.341     1.045 f  pend_reg[5]/Q
+                         net (fo=20, routed)          0.977     2.022    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_last_reg[5]
+    SLICE_X55Y84         LUT6 (Prop_lut6_I1_O)        0.097     2.119 f  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_13/O
+                         net (fo=5, routed)           0.855     2.975    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/ma_req[5]_5[0]
+    SLICE_X58Y85         LUT6 (Prop_lut6_I0_O)        0.097     3.072 f  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_7/O
+                         net (fo=9, routed)           0.654     3.726    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/p_30_in
+    SLICE_X58Y85         LUT6 (Prop_lut6_I1_O)        0.097     3.823 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_61/O
+                         net (fo=2, routed)           0.721     4.543    u_xbar/gen_inputs[0].i_addr_dec_resp_mux/p_63_in_9
+    SLICE_X57Y86         LUT6 (Prop_lut6_I1_O)        0.097     4.640 r  u_xbar/gen_inputs[0].i_addr_dec_resp_mux/pend[0]_i_3/O
+                         net (fo=2, routed)           0.946     5.587    u_xbar/gen_inputs[0].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[2]
+    SLICE_X51Y92         LUT6 (Prop_lut6_I0_O)        0.097     5.684 r  u_xbar/gen_inputs[0].i_addr_dec_resp_mux/pend[0]_i_2/O
+                         net (fo=22, routed)          0.575     6.258    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[0]
+    SLICE_X47Y89         LUT5 (Prop_lut5_I1_O)        0.105     6.363 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[8]_i_7/O
+                         net (fo=3, routed)           0.727     7.091    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[8]_i_7_n_0
+    SLICE_X47Y88         LUT6 (Prop_lut6_I3_O)        0.239     7.330 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[8]_i_3/O
+                         net (fo=10, routed)          0.741     8.071    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/lb_reg[20]_5
+    SLICE_X41Y89         LUT3 (Prop_lut3_I0_O)        0.099     8.170 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[99]_i_1/O
+                         net (fo=1, routed)           0.000     8.170    grant_bank_set[99]
+    SLICE_X41Y89         FDRE                                         r  iss_bank_set_reg[99]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+    SLICE_X41Y89         FDRE                                         r  iss_bank_set_reg[99]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+    SLICE_X41Y89         FDRE (Setup_fdre_C_D)        0.064     8.697    iss_bank_set_reg[99]
+  -------------------------------------------------------------------
+                         required time                          8.697    <hidden>
+                         arrival time                          -8.170    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.528    <hidden>
+
+Slack (MET) :             0.530ns  (required time - arrival time)
+  Source:                 tv_reg_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[70]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.429ns  (logic 1.267ns (17.054%)  route 6.162ns (82.946%))
+  Logic Levels:           8  (LUT3=1 LUT4=1 LUT5=1 LUT6=5)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+    SLICE_X52Y88         FDRE                                         r  tv_reg_rep__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X52Y88         FDRE (Prop_fdre_C_Q)         0.341     1.045 f  tv_reg_rep__0/Q
+                         net (fo=122, routed)         1.377     2.422    u_xbar/gen_outputs[10].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[0]_i_9__13_0
+    SLICE_X62Y97         LUT6 (Prop_lut6_I0_O)        0.097     2.519 f  u_xbar/gen_outputs[10].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_16__11/O
+                         net (fo=6, routed)           0.714     3.232    u_xbar/gen_outputs[10].gen_rr_arb_tree.i_rr_arb_tree/ma_req[9]_9[10]
+    SLICE_X63Y99         LUT4 (Prop_lut4_I0_O)        0.097     3.329 f  u_xbar/gen_outputs[10].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_8__9/O
+                         net (fo=7, routed)           0.716     4.045    u_xbar/gen_outputs[10].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.req_nodes_5
+    SLICE_X60Y96         LUT6 (Prop_lut6_I1_O)        0.097     4.142 r  u_xbar/gen_outputs[10].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_121/O
+                         net (fo=2, routed)           0.412     4.554    u_xbar/gen_inputs[6].i_addr_dec_resp_mux/p_79_in_7
+    SLICE_X59Y96         LUT6 (Prop_lut6_I1_O)        0.097     4.651 r  u_xbar/gen_inputs[6].i_addr_dec_resp_mux/iss_valid_i_29/O
+                         net (fo=4, routed)           0.921     5.572    u_xbar/gen_inputs[6].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[0]
+    SLICE_X51Y94         LUT6 (Prop_lut6_I3_O)        0.097     5.669 r  u_xbar/gen_inputs[6].i_addr_dec_resp_mux/iss_valid_i_7/O
+                         net (fo=25, routed)          0.803     6.472    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[6]
+    SLICE_X41Y85         LUT5 (Prop_lut5_I1_O)        0.105     6.577 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[61]_i_2/O
+                         net (fo=3, routed)           0.538     7.115    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[61]_i_2_n_0
+    SLICE_X45Y87         LUT6 (Prop_lut6_I0_O)        0.239     7.354 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[5]_i_2/O
+                         net (fo=11, routed)          0.683     8.036    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/lb_reg[25]_1
+    SLICE_X39Y86         LUT3 (Prop_lut3_I1_O)        0.097     8.133 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[70]_i_1/O
+                         net (fo=1, routed)           0.000     8.133    grant_bank_set[70]
+    SLICE_X39Y86         FDRE                                         r  iss_bank_set_reg[70]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+    SLICE_X39Y86         FDRE                                         r  iss_bank_set_reg[70]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+    SLICE_X39Y86         FDRE (Setup_fdre_C_D)        0.030     8.663    iss_bank_set_reg[70]
+  -------------------------------------------------------------------
+                         required time                          8.663    <hidden>
+                         arrival time                          -8.133    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.530    <hidden>
+
+Slack (MET) :             0.544ns  (required time - arrival time)
+  Source:                 tv_reg_rep/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[36]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.449ns  (logic 1.448ns (19.438%)  route 6.001ns (80.562%))
+  Logic Levels:           8  (LUT2=1 LUT5=2 LUT6=5)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+    SLICE_X53Y88         FDRE                                         r  tv_reg_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y88         FDRE (Prop_fdre_C_Q)         0.341     1.045 r  tv_reg_rep/Q
+                         net (fo=122, routed)         0.776     1.821    u_xbar/gen_inputs[3].i_addr_dec_resp_mux/iss_valid_i_176_0
+    SLICE_X51Y84         LUT2 (Prop_lut2_I1_O)        0.111     1.932 r  u_xbar/gen_inputs[3].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q[2]_i_7/O
+                         net (fo=35, routed)          1.206     3.139    u_xbar/gen_inputs[8].i_addr_dec_resp_mux/iss_bank_set[173]_i_25[0]
+    SLICE_X61Y98         LUT6 (Prop_lut6_I3_O)        0.247     3.386 r  u_xbar/gen_inputs[8].i_addr_dec_resp_mux/iss_valid_i_160/O
+                         net (fo=8, routed)           0.547     3.933    u_xbar/gen_outputs[10].gen_rr_arb_tree.i_rr_arb_tree/p_31_in
+    SLICE_X62Y98         LUT6 (Prop_lut6_I2_O)        0.097     4.030 f  u_xbar/gen_outputs[10].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_45/O
+                         net (fo=2, routed)           0.591     4.620    u_xbar/gen_inputs[10].i_addr_dec_resp_mux/p_89_in_13
+    SLICE_X60Y97         LUT6 (Prop_lut6_I2_O)        0.097     4.717 f  u_xbar/gen_inputs[10].i_addr_dec_resp_mux/pend[10]_i_5/O
+                         net (fo=3, routed)           0.904     5.621    u_xbar/gen_inputs[10].i_addr_dec_resp_mux/tv_reg_rep__0
+    SLICE_X53Y94         LUT6 (Prop_lut6_I2_O)        0.097     5.718 f  u_xbar/gen_inputs[10].i_addr_dec_resp_mux/pend[10]_i_2/O
+                         net (fo=22, routed)          0.748     6.465    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[2]
+    SLICE_X44Y84         LUT5 (Prop_lut5_I2_O)        0.107     6.572 f  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[46]_i_5/O
+                         net (fo=5, routed)           0.645     7.218    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[46]_i_5_n_0
+    SLICE_X43Y83         LUT6 (Prop_lut6_I1_O)        0.240     7.458 f  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[3]_i_4/O
+                         net (fo=8, routed)           0.585     8.042    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set_reg[36]
+    SLICE_X45Y83         LUT5 (Prop_lut5_I2_O)        0.111     8.153 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[36]_i_1/O
+                         net (fo=1, routed)           0.000     8.153    grant_bank_set[36]
+    SLICE_X45Y83         FDRE                                         r  iss_bank_set_reg[36]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+    SLICE_X45Y83         FDRE                                         r  iss_bank_set_reg[36]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+    SLICE_X45Y83         FDRE (Setup_fdre_C_D)        0.064     8.697    iss_bank_set_reg[36]
+  -------------------------------------------------------------------
+                         required time                          8.697    <hidden>
+                         arrival time                          -8.153    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.544    <hidden>
+
+Slack (MET) :             0.545ns  (required time - arrival time)
+  Source:                 tv_reg_rep/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[26]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.416ns  (logic 1.277ns (17.219%)  route 6.139ns (82.781%))
+  Logic Levels:           8  (LUT3=2 LUT4=1 LUT6=5)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+    SLICE_X53Y88         FDRE                                         r  tv_reg_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y88         FDRE (Prop_fdre_C_Q)         0.341     1.045 r  tv_reg_rep/Q
+                         net (fo=122, routed)         1.419     2.464    u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q_reg[0]_0
+    SLICE_X56Y96         LUT6 (Prop_lut6_I0_O)        0.097     2.561 r  u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_6__12/O
+                         net (fo=8, routed)           0.602     3.163    u_xbar/gen_inputs[6].i_addr_dec_resp_mux/ma_req[1]_1[0]
+    SLICE_X57Y95         LUT4 (Prop_lut4_I0_O)        0.097     3.260 r  u_xbar/gen_inputs[6].i_addr_dec_resp_mux/iss_valid_i_148/O
+                         net (fo=15, routed)          0.660     3.920    u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/p_31_in
+    SLICE_X59Y95         LUT6 (Prop_lut6_I1_O)        0.097     4.017 f  u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/pend[8]_i_13/O
+                         net (fo=1, routed)           0.563     4.580    u_xbar/gen_inputs[8].i_addr_dec_resp_mux/sl_gnt[13]_47[0]
+    SLICE_X58Y94         LUT6 (Prop_lut6_I0_O)        0.097     4.677 f  u_xbar/gen_inputs[8].i_addr_dec_resp_mux/pend[8]_i_4/O
+                         net (fo=2, routed)           0.892     5.569    u_xbar/gen_inputs[8].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[3]_0
+    SLICE_X50Y94         LUT6 (Prop_lut6_I1_O)        0.097     5.666 f  u_xbar/gen_inputs[8].i_addr_dec_resp_mux/pend[8]_i_2/O
+                         net (fo=24, routed)          0.929     6.595    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[0]
+    SLICE_X42Y86         LUT3 (Prop_lut3_I2_O)        0.115     6.710 r  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[32]_i_2/O
+                         net (fo=12, routed)          0.641     7.351    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/lb_reg[30]
+    SLICE_X44Y83         LUT6 (Prop_lut6_I2_O)        0.239     7.590 r  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[2]_i_3/O
+                         net (fo=7, routed)           0.433     8.023    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set_reg[24]_0
+    SLICE_X44Y83         LUT3 (Prop_lut3_I1_O)        0.097     8.120 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[26]_i_1/O
+                         net (fo=1, routed)           0.000     8.120    grant_bank_set[26]
+    SLICE_X44Y83         FDRE                                         r  iss_bank_set_reg[26]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+    SLICE_X44Y83         FDRE                                         r  iss_bank_set_reg[26]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+    SLICE_X44Y83         FDRE (Setup_fdre_C_D)        0.032     8.665    iss_bank_set_reg[26]
+  -------------------------------------------------------------------
+                         required time                          8.665    <hidden>
+                         arrival time                          -8.120    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.545    <hidden>
+
+Slack (MET) :             0.546ns  (required time - arrival time)
+  Source:                 tv_reg_rep/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[34]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.453ns  (logic 1.277ns (17.134%)  route 6.176ns (82.866%))
+  Logic Levels:           8  (LUT3=1 LUT4=2 LUT5=1 LUT6=4)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+    SLICE_X53Y88         FDRE                                         r  tv_reg_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y88         FDRE (Prop_fdre_C_Q)         0.341     1.045 f  tv_reg_rep/Q
+                         net (fo=122, routed)         1.419     2.464    u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q_reg[0]_0
+    SLICE_X56Y96         LUT6 (Prop_lut6_I0_O)        0.097     2.561 f  u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_6__12/O
+                         net (fo=8, routed)           0.602     3.163    u_xbar/gen_inputs[6].i_addr_dec_resp_mux/ma_req[1]_1[0]
+    SLICE_X57Y95         LUT4 (Prop_lut4_I0_O)        0.097     3.260 f  u_xbar/gen_inputs[6].i_addr_dec_resp_mux/iss_valid_i_148/O
+                         net (fo=15, routed)          0.660     3.920    u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/p_31_in
+    SLICE_X59Y95         LUT6 (Prop_lut6_I1_O)        0.097     4.017 r  u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/pend[8]_i_13/O
+                         net (fo=1, routed)           0.563     4.580    u_xbar/gen_inputs[8].i_addr_dec_resp_mux/sl_gnt[13]_47[0]
+    SLICE_X58Y94         LUT6 (Prop_lut6_I0_O)        0.097     4.677 r  u_xbar/gen_inputs[8].i_addr_dec_resp_mux/pend[8]_i_4/O
+                         net (fo=2, routed)           0.892     5.569    u_xbar/gen_inputs[8].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[3]_0
+    SLICE_X50Y94         LUT6 (Prop_lut6_I1_O)        0.097     5.666 r  u_xbar/gen_inputs[8].i_addr_dec_resp_mux/pend[8]_i_2/O
+                         net (fo=24, routed)          0.929     6.595    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[0]
+    SLICE_X42Y86         LUT3 (Prop_lut3_I2_O)        0.115     6.710 f  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[32]_i_2/O
+                         net (fo=12, routed)          0.488     7.198    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/lb_reg[30]
+    SLICE_X42Y83         LUT4 (Prop_lut4_I1_O)        0.239     7.437 r  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[34]_i_2/O
+                         net (fo=4, routed)           0.623     8.060    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/lb_reg[20]_0
+    SLICE_X42Y83         LUT5 (Prop_lut5_I0_O)        0.097     8.157 r  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[34]_i_1/O
+                         net (fo=1, routed)           0.000     8.157    u_xbar_n_178
+    SLICE_X42Y83         FDRE                                         r  iss_bank_set_reg[34]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+    SLICE_X42Y83         FDRE                                         r  iss_bank_set_reg[34]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+    SLICE_X42Y83         FDRE (Setup_fdre_C_D)        0.070     8.703    iss_bank_set_reg[34]
+  -------------------------------------------------------------------
+                         required time                          8.703    <hidden>
+                         arrival time                          -8.157    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.546    <hidden>
+
+Slack (MET) :             0.547ns  (required time - arrival time)
+  Source:                 tv_reg_rep/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[180]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.415ns  (logic 1.262ns (17.020%)  route 6.153ns (82.980%))
+  Logic Levels:           8  (LUT4=2 LUT5=1 LUT6=5)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+    SLICE_X53Y88         FDRE                                         r  tv_reg_rep/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y88         FDRE (Prop_fdre_C_Q)         0.341     1.045 r  tv_reg_rep/Q
+                         net (fo=122, routed)         1.419     2.464    u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q_reg[0]_0
+    SLICE_X56Y96         LUT6 (Prop_lut6_I0_O)        0.097     2.561 r  u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_6__12/O
+                         net (fo=8, routed)           0.602     3.163    u_xbar/gen_inputs[6].i_addr_dec_resp_mux/ma_req[1]_1[0]
+    SLICE_X57Y95         LUT4 (Prop_lut4_I0_O)        0.097     3.260 r  u_xbar/gen_inputs[6].i_addr_dec_resp_mux/iss_valid_i_148/O
+                         net (fo=15, routed)          0.663     3.923    u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/p_31_in
+    SLICE_X58Y95         LUT6 (Prop_lut6_I1_O)        0.097     4.020 f  u_xbar/gen_outputs[13].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[173]_i_23/O
+                         net (fo=2, routed)           0.564     4.584    u_xbar/gen_inputs[9].i_addr_dec_resp_mux/sl_gnt[13]_47[0]
+    SLICE_X57Y93         LUT6 (Prop_lut6_I0_O)        0.097     4.681 f  u_xbar/gen_inputs[9].i_addr_dec_resp_mux/iss_bank_set[173]_i_8/O
+                         net (fo=5, routed)           0.948     5.629    u_xbar/gen_inputs[9].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[3]_0
+    SLICE_X49Y91         LUT6 (Prop_lut6_I1_O)        0.097     5.726 f  u_xbar/gen_inputs[9].i_addr_dec_resp_mux/iss_bank_set[89]_i_3/O
+                         net (fo=23, routed)          0.710     6.436    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[1]
+    SLICE_X40Y91         LUT5 (Prop_lut5_I3_O)        0.097     6.533 f  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[189]_i_5/O
+                         net (fo=5, routed)           0.614     7.147    u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/lb_reg[30]_rep_1
+    SLICE_X40Y90         LUT4 (Prop_lut4_I2_O)        0.099     7.246 f  u_xbar/gen_outputs[3].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[15]_i_6/O
+                         net (fo=6, routed)           0.633     7.879    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set_reg[181]
+    SLICE_X41Y89         LUT6 (Prop_lut6_I1_O)        0.240     8.119 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[180]_i_1/O
+                         net (fo=1, routed)           0.000     8.119    grant_bank_set[180]
+    SLICE_X41Y89         FDRE                                         r  iss_bank_set_reg[180]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+    SLICE_X41Y89         FDRE                                         r  iss_bank_set_reg[180]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+    SLICE_X41Y89         FDRE (Setup_fdre_C_D)        0.032     8.665    iss_bank_set_reg[180]
+  -------------------------------------------------------------------
+                         required time                          8.665    <hidden>
+                         arrival time                          -8.119    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.547    <hidden>
+
+Slack (MET) :             0.548ns  (required time - arrival time)
+  Source:                 tv_reg_rep__0/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Destination:            iss_bank_set_reg[71]/D
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@4.000ns period=8.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            8.000ns  (clk rise@8.000ns - clk rise@0.000ns)
+  Data Path Delay:        7.445ns  (logic 1.283ns (17.232%)  route 6.162ns (82.768%))
+  Logic Levels:           8  (LUT3=1 LUT4=1 LUT5=1 LUT6=5)
+  Clock Path Skew:        -0.035ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.669ns = ( 8.669 - 8.000 ) 
+    Source Clock Delay      (SCD):    0.704ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=443, unset)          0.704     0.704    clk
+    SLICE_X52Y88         FDRE                                         r  tv_reg_rep__0/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X52Y88         FDRE (Prop_fdre_C_Q)         0.341     1.045 f  tv_reg_rep__0/Q
+                         net (fo=122, routed)         1.377     2.422    u_xbar/gen_outputs[10].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[0]_i_9__13_0
+    SLICE_X62Y97         LUT6 (Prop_lut6_I0_O)        0.097     2.519 f  u_xbar/gen_outputs[10].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_16__11/O
+                         net (fo=6, routed)           0.714     3.232    u_xbar/gen_outputs[10].gen_rr_arb_tree.i_rr_arb_tree/ma_req[9]_9[10]
+    SLICE_X63Y99         LUT4 (Prop_lut4_I0_O)        0.097     3.329 f  u_xbar/gen_outputs[10].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.gen_int_rr.rr_q[3]_i_8__9/O
+                         net (fo=7, routed)           0.716     4.045    u_xbar/gen_outputs[10].gen_rr_arb_tree.i_rr_arb_tree/gen_arbiter.req_nodes_5
+    SLICE_X60Y96         LUT6 (Prop_lut6_I1_O)        0.097     4.142 r  u_xbar/gen_outputs[10].gen_rr_arb_tree.i_rr_arb_tree/iss_valid_i_121/O
+                         net (fo=2, routed)           0.412     4.554    u_xbar/gen_inputs[6].i_addr_dec_resp_mux/p_79_in_7
+    SLICE_X59Y96         LUT6 (Prop_lut6_I1_O)        0.097     4.651 r  u_xbar/gen_inputs[6].i_addr_dec_resp_mux/iss_valid_i_29/O
+                         net (fo=4, routed)           0.921     5.572    u_xbar/gen_inputs[6].i_addr_dec_resp_mux/gen_arbiter.gen_int_rr.rr_q_reg[0]
+    SLICE_X51Y94         LUT6 (Prop_lut6_I3_O)        0.097     5.669 r  u_xbar/gen_inputs[6].i_addr_dec_resp_mux/iss_valid_i_7/O
+                         net (fo=25, routed)          0.803     6.472    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/xbar_gnt[6]
+    SLICE_X41Y85         LUT5 (Prop_lut5_I1_O)        0.105     6.577 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[61]_i_2/O
+                         net (fo=3, routed)           0.538     7.115    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[61]_i_2_n_0
+    SLICE_X45Y87         LUT6 (Prop_lut6_I0_O)        0.239     7.354 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_en[5]_i_2/O
+                         net (fo=11, routed)          0.683     8.036    u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/lb_reg[25]_1
+    SLICE_X39Y86         LUT3 (Prop_lut3_I1_O)        0.113     8.149 r  u_xbar/gen_outputs[0].gen_rr_arb_tree.i_rr_arb_tree/iss_bank_set[71]_i_1/O
+                         net (fo=1, routed)           0.000     8.149    grant_bank_set[71]
+    SLICE_X39Y86         FDRE                                         r  iss_bank_set_reg[71]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        8.000     8.000 r  <hidden>
+                                                      0.000     8.000 r  clk
+                         net (fo=443, unset)          0.669     8.669    clk
+    SLICE_X39Y86         FDRE                                         r  iss_bank_set_reg[71]/C
+                         clock pessimism              0.000     8.669    <hidden>
+                         clock uncertainty           -0.035     8.633    <hidden>
+    SLICE_X39Y86         FDRE (Setup_fdre_C_D)        0.064     8.697    iss_bank_set_reg[71]
+  -------------------------------------------------------------------
+                         required time                          8.697    <hidden>
+                         arrival time                          -8.149    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.548    <hidden>
+
+
+
+
