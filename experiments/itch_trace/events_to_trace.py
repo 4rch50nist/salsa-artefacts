@@ -47,7 +47,7 @@ with open(a.out, "w", newline="\n") as f:
         kept += 1
         if a.limit and kept >= a.limit: break
 
-with open(a.meta, "w") as m:
+with open(a.meta, "w", newline="\n") as m:
     m.write("workload: events.csv order book, update-only, mirrored coordinates\n")
     m.write(f"geometry: W=16 K=12 B=16; tick={a.tick}; ladder = 4095 levels centred on median\n")
     m.write(f"event types: {dict(types)}; removals: every type except {sorted(SIGN)}\n")

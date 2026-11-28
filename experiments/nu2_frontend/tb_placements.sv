@@ -60,7 +60,7 @@ module tb_pp;
     chk #(.GROUP("ZB"), .G("TABLE"), .G_LUT(64'h3b5f_0d71_9e24_c6a8)) c4 (.*);
     initial begin
         repeat (3) @(posedge clk); rst_n = 1;
-        for (int i = 0; i < 20000; i++) begin
+        for (int i = 0; i < 200000; i++) begin
             @(negedge clk); q_valid = ($urandom_range(7) != 0); q_is_update = $urandom_range(1); q_idx = $urandom; q_data = $urandom;
         end
         @(negedge clk) q_valid = 0; repeat (4) @(posedge clk);

@@ -2,8 +2,8 @@ set HERE [file normalize [file dirname [info script]]]
 set REPO [file normalize [file join $HERE .. .. ..]]
 set E1 [file join $REPO experiments itch_trace]
 set PULP_ROOT [expr {[info exists ::env(PULP_ROOT)] ? $::env(PULP_ROOT) : [file join $HERE cluster_interconnect]}]
-set BENDER [expr {[info exists ::env(BENDER)] ? $::env(BENDER) : "bender"}]
-set PYTHON [expr {[info exists ::env(PYTHON)] ? $::env(PYTHON) : "python3"}]
+set BENDER [expr {[info exists ::env(SALSA_BENDER)] ? $::env(SALSA_BENDER) : "bender"}]
+set PYTHON [expr {[info exists ::env(SALSA_PYTHON)] ? $::env(SALSA_PYTHON) : "python3"}]
 
 set PROJECT_DIR "$HERE/xor_pulp_vivado"
 set PROJECT_NAME "xor_pulp_vivado"
@@ -24,14 +24,24 @@ puts "===================================================================="
 
 puts "REPO      : $REPO"
 puts "PULP_ROOT : $PULP_ROOT"
+proc find_tool {names} {
+    foreach n $names {
+        set p [auto_execok $n]
+        if {$p ne ""} { return [lindex $p 0] }
+    }
+    puts ""
+    puts "ERROR: tool not found on PATH: [join $names { or }]"
+    error "Missing required tool"
+}
+set BENDER [expr {[file isfile $BENDER] ? $BENDER : [find_tool [list $BENDER]]}]
+set PYTHON [expr {[file isfile $PYTHON] ? $PYTHON : [find_tool [list $PYTHON python3 python]]}]
+
 puts "BENDER    : $BENDER"
 puts "PYTHON    : $PYTHON"
 puts "PART      : $PART"
 puts ""
 
 foreach f [list \
-    $BENDER \
-    $PYTHON \
     $EVENTS_FILE \
     "$E1/events_to_trace.py" \
     $USER_RTL_1 \

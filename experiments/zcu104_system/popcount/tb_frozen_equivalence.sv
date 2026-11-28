@@ -17,7 +17,7 @@ module tb_frozen_equivalence;
   end
   initial begin
     repeat (3) @(posedge clk); rst_n = 1;
-    for (int i = 0; i < 100000; i++) begin
+    for (int i = 0; i < 1000000; i++) begin
       @(negedge clk); qv = ($urandom_range(7) != 0); qw = $urandom_range(1); qi = $urandom; qd = $urandom;
     end
     repeat (6) @(posedge clk);

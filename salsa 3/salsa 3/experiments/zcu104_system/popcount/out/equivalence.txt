@@ -1,2 +1,0 @@
-cycles compared 1000005, mismatches 0
-- ../tb_frozen_equivalence.sv:25: Verilog $finish

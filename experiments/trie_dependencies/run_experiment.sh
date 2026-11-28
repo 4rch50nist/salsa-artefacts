@@ -23,10 +23,10 @@ g++ -O2 -std=c++17 -o salsa_trie_deps "$H/salsa_trie_deps.cpp"
 ./salsa_trie_deps C2/example_dataset/words-470k.txt 3 > runs_52_words.txt
 
 step "comparison with the reported run"
-if diff -q runs_52_words.txt "$H/runs_52_words.txt" > /dev/null; then
+if cmp -s <(tr -d '\r' < runs_52_words.txt) <(tr -d '\r' < "$H/runs_52_words.txt"); then
     echo "identical to the reported run"
 else
-    diff runs_52_words.txt "$H/runs_52_words.txt" || true
+    diff <(tr -d '\r' < runs_52_words.txt) <(tr -d '\r' < "$H/runs_52_words.txt") || true
 fi
 
 step "done: results in out/"

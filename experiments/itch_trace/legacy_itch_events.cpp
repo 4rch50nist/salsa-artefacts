@@ -77,7 +77,7 @@ int main(int argc, char **argv) {
   }
   gzFile f = gzopen(opt.in.c_str(), "rb");
   if (!f) { std::cerr << "cannot open " << opt.in << "\n"; return 1; }
-  FILE *out = std::fopen(opt.out.c_str(), "w");
+  FILE *out = std::fopen(opt.out.c_str(), "wb");
   if (!out) { std::cerr << "cannot write " << opt.out << "\n"; return 1; }
   gzbuffer(f, 64 << 20);
 

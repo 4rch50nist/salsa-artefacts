@@ -1,6 +1,0 @@
-orig-equivalence+ZB/IDENTITY: ok 17509 errs 0
-ZB/MUL5: ok 17509 errs 0
-F2/IDENTITY: ok 17509 errs 0
-F2/XOR9: ok 17509 errs 0
-ZB/TABLE: ok 17509 errs 0
-../tb_placements.sv:72: $finish called at 80026000 (1ps)

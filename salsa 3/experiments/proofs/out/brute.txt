@@ -1,2 +1,0 @@
-brute force, all keys: nu2 update 0, nu2 query 0, popcount update 59504, popcount query 0 conflicting walks
-Z3 counterexample key 33793: update walk 33793(bank 10) 33794(bank 10) 33796(bank 10) 33800(bank 10) 33808(bank 10) 33824(bank 10) 33856(bank 10) 33920(bank 10) 34048(bank 10) 34304(bank 10) 34816(bank 9)

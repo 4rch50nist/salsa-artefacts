@@ -1,2 +1,0 @@
-control 1, popcount on update steps: sat -> counterexample v = 35582461
-control 2, B=16 K=28 rotation: sat -> ranks (0, 16) collide

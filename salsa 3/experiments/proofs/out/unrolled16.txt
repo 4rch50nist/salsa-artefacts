@@ -1,4 +1,0 @@
-{'W': 16, 'B': 16, 'K': 12, 'walk': 'update', 'rank': 'nu2', 'result': 'unsat', 'seconds': 1.01, 'counterexample_key': None}
-{'W': 16, 'B': 16, 'K': 12, 'walk': 'query', 'rank': 'nu2', 'result': 'unsat', 'seconds': 0.18, 'counterexample_key': None}
-{'W': 16, 'B': 16, 'K': 12, 'walk': 'update', 'rank': 'popcount', 'result': 'sat', 'seconds': 0.19, 'counterexample_key': 33793}
-{'W': 16, 'B': 16, 'K': 12, 'walk': 'query', 'rank': 'popcount', 'result': 'unsat', 'seconds': 0.39, 'counterexample_key': None}

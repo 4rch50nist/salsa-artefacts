@@ -188,9 +188,9 @@ def cache_single(a, loaded, g, lines, ways, pol, plt):
     r = simulate(loaded[g], lines, ways, pol, a.window)
     txt = describe(g, lines, ways, pol, r)
     print(txt, end="")
-    open(f"cache_{tag}_summary.txt", "w").write(txt)
+    open(f"cache_{tag}_summary.txt", "w", newline="\n").write(txt)
     with open(f"cache_{tag}_series.csv", "w", newline="") as f:
-        wr = csv.writer(f)
+        wr = csv.writer(f, lineterminator="\n")
         wr.writerow(["seq", "evictions", "alias_evictions", "hit_rate", "fully_cached_rate"])
         wr.writerows(r["series"])
     s = r["series"]
@@ -228,7 +228,7 @@ def cache_sweep(loaded, GS, POLS, WAYS, LINES, plt):
                                  *[round(h.get(k, 0) / r["reqs"], 6) for k in range(4)],
                                  round(sum(v for k, v in h.items() if k >= 4) / r["reqs"], 6)])
     with open("cache_sweep.csv", "w", newline="") as f:
-        wr = csv.writer(f)
+        wr = csv.writer(f, lineterminator="\n")
         wr.writerow(["g", "bijective", "policy", "ways", "lines_per_bank", "miss_rate", "evictions",
                      "alias_evictions", "fully_cached", "mean_misses_per_request",
                      "p_0_miss", "p_1_miss", "p_2_miss", "p_3_miss", "p_4plus_miss"])

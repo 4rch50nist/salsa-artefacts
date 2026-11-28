@@ -1,3 +1,0 @@
-salsa_trace_reader: 2001 requests from ../random_queries.csv
-../tb_salsa.sv:216: $finish called at 8054000 (1ps)
-salsa_output_writer: 2001 requests, 11923 rows -> check_output.csv
