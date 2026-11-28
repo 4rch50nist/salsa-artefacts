@@ -1,0 +1,5 @@
+[ddr mod8] software re-placement with g = mod8; g bijective: False
+  300000 requests, 1693211 word accesses, 1062 distinct nodes, 766 words used of 65536
+  address map: 296 words shared by more than one node (e.g. word 33792: nodes [29696, 62464])
+  contents: 515 of 1062 nodes read back wrong
+  FAIL: placement is not safe for a flat memory

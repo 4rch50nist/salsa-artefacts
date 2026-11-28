@@ -1,0 +1,2 @@
+cycles compared 100005, mismatches 0
+../tb_frozen_equivalence.sv:25: $finish called at 400030000 (1ps)

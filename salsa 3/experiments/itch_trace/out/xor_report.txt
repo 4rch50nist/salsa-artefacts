@@ -1,0 +1,7 @@
+salsa_trace_reader: 300000 requests from trace.csv
+XOR on the trace: 300000 requests
+  1 wave : 227806 requests (75.94%)
+  2 waves: 72194 requests (24.06%)
+issue cycles 372194 (requests + extra waves = 372194), cycles per request 1.2406
+misplaced nodes 0, errors 0 -> PASS
+../tb_salsa.sv:206: $finish called at 1488874000 (1ps)
