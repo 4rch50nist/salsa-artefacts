@@ -1,0 +1,86 @@
+\begin{tikzpicture}[x=1cm,y=1cm,
+    bk/.style={draw=black, minimum width=0.85cm, minimum height=0.85cm, inner sep=0pt, font=\rmfamily\large},
+    bank0/.style={bk, fill=b0}, bank1/.style={bk, fill=b1}, bank2/.style={bk, fill=b2}, bank3/.style={bk, fill=b3},
+    anchorNode/.style={bk, fill=white, pattern=north east lines, pattern color=black!60},
+    virtualRoot/.style={bk, fill=black!20},
+    selected/.style={draw=black, very thick},
+    edge/.style={black, thin},
+    projection/.style={black, loosely dotted, line width=0.7pt}]
+\def\cellW{0.85}
+\def\cellH{0.85}
+\def\arrayY{-0.7}
+\def\arrayTop{0.15}
+\node[virtualRoot] (root) at ({0.5*\cellW},8.5) {0};
+\node[bank0] (p3) at ({1.5*\cellW},6.5) {3};
+\node[bank1] (p5) at ({2.5*\cellW},6.5) {5};
+\node[anchorNode] (p11) at ({4.5*\cellW},6.5) {11};
+\node[anchorNode,selected] (p30) at ({8.5*\cellW},6.5) {30};
+\node[anchorNode] (p59) at ({16.5*\cellW},6.5) {60};
+\node[bank0] (n5) at ({3.5*\cellW},5) {5};
+\node[bank1] (n4) at ({5.5*\cellW},5) {4};
+\node[bank2] (n10) at ({6.5*\cellW},5) {10};
+\node[bank2] (n3) at ({9.5*\cellW},5) {3};
+\node[bank3,selected] (n4b) at ({10.5*\cellW},5) {4};
+\node[anchorNode] (n14) at ({12.5*\cellW},5) {14};
+\node[bank1] (n2) at ({7.5*\cellW},3.5) {2};
+\node[bank2,selected] (n8) at ({11.5*\cellW},3.5) {8};
+\node[bank3] (n5b) at ({13.5*\cellW},3.5) {5};
+\node[bank0] (n9) at ({14.5*\cellW},3.5) {9};
+\node[bank3] (n6) at ({15.5*\cellW},2) {6};
+\newcommand{\nodeindex}[2]{\node[anchor=north west, inner sep=0pt, font=\rmfamily\fontsize{6pt}{7pt}\selectfont] at ([xshift=0.06cm,yshift=-0.06cm]#1.north west) {#2};}
+\nodeindex{root}{0}
+\nodeindex{p3}{1}
+\nodeindex{p5}{2}
+\nodeindex{p11}{4}
+\nodeindex{p30}{8}
+\nodeindex{p59}{16}
+\nodeindex{n5}{3}
+\nodeindex{n4}{5}
+\nodeindex{n10}{6}
+\nodeindex{n3}{9}
+\nodeindex{n4b}{10}
+\nodeindex{n14}{12}
+\nodeindex{n2}{7}
+\nodeindex{n8}{11}
+\nodeindex{n5b}{13}
+\nodeindex{n9}{14}
+\nodeindex{n6}{15}
+\draw[edge] (root.south) -- (p3.north);
+\draw[edge] (root.south) -- (p5.north);
+\draw[edge] (root.south) -- (p11.north);
+\draw[edge,very thick] (root.south) -- (p30.north);
+\draw[edge] (root.south) -- (p59.north);
+\draw[edge] (p5.south) -- (n5.north);
+\draw[edge] (p11.south) -- (n4.north);
+\draw[edge] (p11.south) -- (n10.north);
+\draw[edge] (p30.south) -- (n3.north);
+\draw[edge,very thick] (p30.south) -- (n4b.north);
+\draw[edge] (p30.south) -- (n14.north);
+\draw[edge] (n10.south) -- (n2.north);
+\draw[edge,very thick] (n4b.south) -- (n8.north);
+\draw[edge] (n14.south) -- (n5b.north);
+\draw[edge] (n14.south) -- (n9.north);
+\draw[edge] (n9.south) -- (n6.north);
+\newcommand{\arraycell}[2]{\draw[thick, draw=black] ({#1*\cellW},\arrayY) rectangle ++(\cellW,\cellH);
+  \node[font=\rmfamily\large] at ({(#1+0.5)*\cellW},{\arrayY+0.5*\cellH}) {#2};
+  \node[anchor=north west, inner sep=0pt, font=\rmfamily\fontsize{6pt}{7pt}\selectfont] at ({#1*\cellW+0.06},{\arrayY+\cellH-0.06}) {#1};}
+\arraycell{0}{0}
+\arraycell{1}{3}
+\arraycell{2}{2}
+\arraycell{3}{5}
+\arraycell{4}{1}
+\arraycell{5}{4}
+\arraycell{6}{6}
+\arraycell{7}{2}
+\arraycell{8}{7}
+\arraycell{9}{3}
+\arraycell{10}{1}
+\arraycell{11}{8}
+\arraycell{12}{2}
+\arraycell{13}{5}
+\arraycell{14}{4}
+\arraycell{15}{6}
+\arraycell{16}{1}
+\foreach \n/\x in {root/0.5, p3/1.5, p5/2.5, p11/4.5, p30/8.5, p59/16.5, n5/3.5, n4/5.5, n10/6.5, n3/9.5, n4b/10.5, n14/12.5, n2/7.5, n8/11.5, n5b/13.5, n9/14.5, n6/15.5}
+  \draw[projection] (\n.south) -- ({\x*\cellW},\arrayTop);
+\end{tikzpicture}

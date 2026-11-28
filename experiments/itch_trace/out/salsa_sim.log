@@ -1,0 +1,3 @@
+salsa_trace_reader: 300000 requests from trace.csv
+../tb_salsa.sv:216: $finish called at 1200050000 (1ps)
+salsa_output_writer: 300000 requests, 1693211 rows -> output.csv

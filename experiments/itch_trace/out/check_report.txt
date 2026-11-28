@@ -1,0 +1,10 @@
+requests 2001, rows 11923, mismatched requests 0
+each request in one cycle: True; one request per cycle: True
+first request (x = 56086):
+   bank  3  rank 6  set 101100010110
+   bank  2  rank 5  set 101100010100
+   bank  1  rank 4  set 101100010000
+   bank  0  rank 3  set 101100000000
+   bank 15  rank 2  set 101000000000
+   bank 14  rank 1  set 100000000000
+PASS

@@ -1,0 +1,13 @@
+
+== nu2 front end: equivalence with the timing-closed version, and five placements against a reference model
+../salsa_fenwick_pull_nu2.sv:133: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+../salsa_fenwick_pull_nu2.sv:133: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+orig-equivalence+ZB/IDENTITY: ok 17509 errs 0
+ZB/MUL5: ok 17509 errs 0
+F2/IDENTITY: ok 17509 errs 0
+F2/XOR9: ok 17509 errs 0
+ZB/TABLE: ok 17509 errs 0
+../tb_placements.sv:72: $finish called at 80026000 (1ps)
+PASS
+
+== done: results in out/

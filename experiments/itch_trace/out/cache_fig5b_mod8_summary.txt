@@ -1,0 +1,5 @@
+[mod8, 16 lines/bank, 1-way LRU] software re-placement, g = mod8; g bijective: False
+  node level:      miss rate 6.962%, evictions 117654, alias evictions 65003
+  traversal level: fully cached 81.74% of 300000 requests, mean misses per request 0.3930
+    misses per request: 0: 81.74%, 1: 11.30%, 2: 3.12%, 3: 1.25%, 4: 0.30%, >4: 2.29%
+    fully cached by banked chain length: n=1: 87.0%, n=2: 85.4%, n=3: 81.4%, n=4: 80.2%, n=5: 75.8%, n=6: 75.2%, n=7: 82.0%, n=8: 81.5%, n=9: 83.7%, n=10: 82.4%, n=11: 76.1%

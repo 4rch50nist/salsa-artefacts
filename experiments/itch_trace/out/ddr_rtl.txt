@@ -1,0 +1,5 @@
+[ddr rtl] SALSA output as issued; g bijective: True
+  300000 requests, 1693211 word accesses, 1062 distinct nodes, 1062 words used of 65536
+  address map: 0 words shared by more than one node
+  contents: 0 of 1062 nodes read back wrong
+  PASS

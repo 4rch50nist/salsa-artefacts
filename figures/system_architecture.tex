@@ -1,0 +1,199 @@
+\documentclass{standalone}
+\usepackage[tt=false]{libertine}
+\usepackage[libertine]{newtxmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns}
+\begin{document}
+\definecolor{wire}{HTML}{7A7A7A}
+\definecolor{regfill}{HTML}{F3F3F3}
+\definecolor{amber}{HTML}{F7E08E}
+\colorlet{cF}{red!81!cyan!64}
+\begin{tikzpicture}[x=0.935cm, y=0.97cm,
+		font=\fontsize{6}{7}\selectfont\itshape,
+		w/.style={line width=0.45pt, draw=wire, -{Stealth[length=1.1mm, width=0.9mm]}},
+		wn/.style={line width=0.45pt, draw=wire},
+		bus/.style={line width=0.9pt, draw=wire, -{Stealth[length=1.3mm, width=1.2mm]}},
+		busn/.style={line width=0.9pt, draw=wire},
+		ext/.style={draw=black},
+		logic/.style={draw, line width=0.5pt, fill=amber, align=center, inner sep=1.2pt, minimum height=0.38cm},
+		plain/.style={draw, line width=0.5pt, fill=white, align=center, inner sep=1.2pt},
+		sig/.style={inner sep=1pt},
+		wd/.style={font=\fontsize{5}{5}\selectfont\itshape, inner sep=0.5pt},
+		head/.style={font=\fontsize{7}{8}\selectfont\itshape, inner sep=1pt},
+		port/.style={circle, draw=black, line width=0.5pt, fill=white, minimum size=0.15cm, inner sep=0pt},
+	]
+	\newcommand{\reg}[4]{%
+		\draw[fill=regfill, line width=0.5pt] (#1,#2) rectangle ({#1+0.45},#3);
+		\draw[fill=white, line width=0.5pt] (#1,{#2+0.15}) -- ({#1+0.15},{#2+0.27}) -- (#1,{#2+0.39}) -- cycle;
+		\node[head, rotate=90] at ({#1+0.225},{(#2+#3)/2}) {#4};}
+	\newcommand{\stack}[5]{%
+		\fill[regfill] ({#1+0.15},{#2+0.15}) rectangle ({#3+0.15},{#4+0.15}); \draw[line width=0.4pt] ({#1+0.15},{#2+0.15}) rectangle ({#3+0.15},{#4+0.15});
+		\fill[white] ({#1+0.075},{#2+0.075}) rectangle ({#3+0.075},{#4+0.075}); \draw[line width=0.4pt] ({#1+0.075},{#2+0.075}) rectangle ({#3+0.075},{#4+0.075});
+		\draw[fill=white, line width=0.5pt] (#1,#2) rectangle (#3,#4);
+		\node[head, anchor=south] at ({(#1+#3)/2+0.075},{#4+0.17}) {#5};}
+	\newcommand{\nz}[2]{%
+		\draw[fill=white, line width=0.4pt] ({#1-0.05},{#2-0.12}) rectangle ({#1+0.05},{#2+0.12});
+		\foreach \d in {-0.065,0,0.065} \fill ({#1},{#2+\d}) circle (0.45pt);}
+	\newcommand{\bw}[3]{%
+		\draw[line width=0.4pt] ({#1-0.05},{#2-0.08}) -- ({#1+0.05},{#2+0.08});
+		\node[wd, anchor=north] at ({#1},{#2-0.08}) {#3};}
+	\newcommand{\bwa}[3]{%
+		\draw[line width=0.4pt] ({#1-0.05},{#2-0.08}) -- ({#1+0.05},{#2+0.08});
+		\node[wd, anchor=south] at ({#1},{#2+0.08}) {#3};}
+	\newcommand{\bwr}[3]{%
+		\draw[line width=0.4pt] ({#1-0.05},{#2-0.08}) -- ({#1+0.05},{#2+0.08});
+		\node[wd, anchor=north west] at ({#1-0.04},{#2-0.08}) {#3};}
+
+	\draw[densely dotted, line width=0.5pt, rounded corners=3pt] (0.6,-0.25) rectangle (17.45,6.15);
+	\node[head, anchor=north west] at (0.7,6.1) {AXI Wrapper};
+
+	\node[wd, align=right, anchor=south east] at (0.47,3.2) {AXI DMA\\MM2S};
+	\node[port] (sd) at (0.6,3.0) {};
+	\node[sig, anchor=east] at (0.47,3.0) {tdata};
+	\node[port] (sv) at (0.6,0.65) {};
+	\node[sig, anchor=east] at (0.47,0.65) {tvalid};
+	\draw[busn, ext] (sd.east) -- (1.0,3.0);
+	\bw{0.82}{3.0}{64}
+	\draw[busn, ext] (1.0,1.3) -- (1.0,4.45);
+	\fill (1.0,3.0) circle (1.1pt);
+	\draw[bus, ext] (1.0,4.45) -- (2.1,4.45);
+	\draw[w, ext] (1.0,2.4) -- (2.1,2.4);
+	\draw[bus, ext] (1.0,1.3) -- (2.1,1.3);
+	\draw[w, ext] (sv.east) -- (2.1,0.65);
+	\node[sig, above] at (1.62,4.45) {q\_id};
+	\node[sig, above] at (1.55,2.4) {q\_is\_write};
+	\node[sig, above] at (1.62,1.3) {q\_$\delta$};
+	\node[sig, above] at (1.55,0.65) {q\_valid};
+	\bw{1.25}{4.45}{16}
+	\bw{1.25}{1.3}{32}
+
+	\draw[busn] (2.55,5.15) -- (2.8,5.15);
+	\fill[wire] (2.8,5.15) circle (1.1pt);
+	\node[sig, above] at (2.8,5.17) {hi};
+	\draw[bus] (2.55,4.45) -- (5.75,4.45);
+	\fill[wire] (3.0,4.45) circle (1.1pt);
+	\node[sig, above] at (3.0,4.47) {lo};
+	\node[logic, minimum width=0.95cm] (og) at (3.7,5.15) {offset\\generator};
+	\draw[bus] (2.8,5.15) -- (og.west);
+	\node[logic, minimum width=0.5cm, minimum height=0.55cm, anchor=west, postaction={pattern=north east lines}] (ot) at (og.east) {};
+	\node[wd, align=center, anchor=south] at ([yshift=1pt]ot.north) {offset\\table};
+	\draw[bus] (ot.east) -- (5.75,5.15);
+	\node[sig, anchor=north] at (3.95,4.83) {$c = g(\mathit{hi})$};
+	\bw{5.35}{5.15}{4}
+	\bw{5.35}{4.45}{12}
+	\node[logic, minimum width=1.3cm] (sg) at (3.95,3.75) {$\nu_2$ generator};
+	\draw[bus] (3.0,4.45) |- (sg.west);
+	\draw[bus] (sg.east) -- (5.75,3.75);
+	\node[sig, above] at (4.95,3.75) {$\nu$};
+	\bw{5.35}{3.75}{4}
+	\node[logic, minimum width=1.3cm] (rv) at (3.95,3.05) {root\_valid};
+	\draw[busn] (3.0,3.75) -- (3.0,2.95);
+	\draw[bus] (3.0,2.95) -- ([yshift=-0.1cm]rv.west);
+	\draw[bus] (2.8,5.15) -- (2.8,1.85) -- (5.75,1.85);
+	\fill[wire] (2.8,3.15) circle (1.0pt);
+	\draw[bus] (2.8,3.15) -- ([yshift=0.1cm]rv.west);
+	\draw[bus] (rv.east) -- (5.75,3.05);
+	\bw{5.35}{3.05}{15}
+	\draw[w] (2.55,2.4) -- (5.75,2.4);
+	\fill[wire] (3.95,2.4) circle (1.0pt);
+	\draw[w] (3.95,2.4) -- (rv.south);
+	\draw[bus] (2.55,1.3) -- (5.75,1.3);
+	\draw[w] (2.55,0.65) -- (5.75,0.65);
+	\node[sig, above] at (4.95,2.4) {i\_is\_write};
+	\node[sig, above] at (4.95,1.3) {i\_$\delta$};
+	\node[sig, above] at (4.95,0.65) {i\_valid};
+	\bw{5.35}{1.85}{4}
+	\bw{5.35}{1.3}{32}
+
+	\stack{6.85}{2.65}{9.05}{5.45}{$\times B$ Bank Selectors}
+	\node[logic, minimum width=1.6cm] (rb) at (7.85,5.1) {$r_b = b - c$};
+	\node[logic, minimum width=1.6cm] (ren) at (7.85,4.45) {$\mathit{lo}[r_b]$ vs.\ $\nu$\\ $r_b < K$};
+	\node[logic, minimum width=1.6cm] (rsj) at (7.85,3.75) {$\mathrm{mask}(r_b, \mathit{op})$};
+	\node[logic, minimum width=1.6cm] (rset) at (7.85,3.05) {$\mathit{lo}$ masked};
+	\draw[w] (rb) -- (ren);
+	\draw[w] (rb.east) -- (8.9,5.1) -- (8.9,3.75) -- (rsj.east);
+	\draw[w] (rsj) -- (rset);
+	\draw[busn] (6.25,5.15) -- (6.8,5.15);
+	\draw[busn] (6.25,4.45) -- (6.8,4.45);
+	\draw[busn] (6.25,3.75) -- (6.8,3.75);
+	\fill[wire] (6.4,2.4) circle (1.0pt);
+	\draw[w] (6.4,2.4) |- (6.85,2.85);
+	\foreach \y/\n in {5.15/{$c$}, 4.45/{$\mathit{lo}$}, 3.75/{$\nu$}} {
+		\node[sig, above] at (6.52,\y) {\n};
+		\nz{6.25}{\y} \nz{6.8}{\y}}
+
+	\draw[bus] (ren.east) -- (8.84,4.45) arc (180:0:0.06) -- (9.95,4.45);
+	\draw[bus] (rset.east) -- (9.95,3.05);
+	\node[sig, above] at (9.55,4.45) {en};
+	\node[sig, above] at (9.55,3.05) {set};
+	\draw[bus] (6.2,3.05) -- (6.32,3.05) -- (6.32,2.1) -- (9.95,2.1);
+	\draw[bus] (6.2,1.85) -- (9.95,1.85);
+	\draw[w] (6.2,2.4) -- (9.95,2.4);
+	\draw[bus] (6.2,1.3) -- (9.95,1.3);
+	\draw[w] (6.2,0.65) -- (9.95,0.65);
+
+	\stack{11.9}{2.95}{13.2}{5.2}{$B$ Banks}
+	\node[align=center] at (12.55,4.08) {bank $b$\\block RAM\\$2^K \times 32$};
+	\draw[bus] (10.4,4.45) -- (11.9,4.45);
+	\draw[bus] (10.4,3.05) -- (11.9,3.05);
+	\node[sig, anchor=south west] at (10.66,4.46) {iss\_bank\_en};
+	\node[sig, anchor=south west] at (10.66,3.06) {iss\_bank\_set};
+	\bwr{10.55}{4.45}{16}
+	\bwr{10.55}{3.05}{$16{\times}12$}
+	\node[draw, fill=regfill, line width=0.5pt, minimum width=1.4cm, minimum height=0.7cm] (roots) at (12.4,1.85) {};
+	\node[wd, anchor=north] at (roots.north) {$R$ root registers};
+	\foreach \k in {0,...,3}
+		\draw[fill=white, line width=0.4pt] ({11.88+0.27*\k},1.62) rectangle ++(0.22,0.13);
+	\draw[bus] (10.4,2.1) -- (roots.west |- 0,2.1);
+	\draw[bus] (10.4,1.85) -- (roots.west |- 0,1.85);
+	\node[sig, above] at (11.0,2.1) {iss\_reg\_en};
+	\node[sig, below] at (11.0,1.83) {iss\_hi};
+
+	\draw[bus] (13.35,4.6) -- (14.2,4.6);
+	\node[sig, above] at (13.55,4.6) {$q$};
+	\bw{13.85}{4.6}{$16{\times}32$}
+	\draw[bus] (roots.east |- 0,1.85) -- (14.2,1.85);
+	\bwa{13.55}{1.85}{$15{\times}32$}
+	\draw[w] (10.4,2.4) -- (14.2,2.4);
+	\draw[bus] (10.4,1.3) -- (14.2,1.3);
+	\draw[w] (10.4,0.65) -- (14.2,0.65);
+	\node[sig, above] at (13.55,2.4) {iss\_write};
+	\node[sig, above] at (13.6,1.3) {iss\_data};
+	\node[sig, above] at (13.55,0.65) {iss\_valid};
+
+	\path (16.15,4.6) node[minimum width=1.4cm, minimum height=0.6cm, inner sep=0pt] (red) {};
+	\path (16.15,3.2) node[minimum width=1.4cm, minimum height=0.6cm, inner sep=0pt] (mrg) {};
+	\fill[wire] (14.75,4.6) circle (1.0pt);
+	\draw[bus] (14.65,4.6) -- (red.west);
+	\draw[bus] (14.75,4.6) |- ([yshift=0.1cm]mrg.west);
+	\draw[bus] (14.65,1.85) -- (14.87,1.85) |- ([yshift=-0.15cm]red.west);
+	\draw[bus] (14.65,1.3) -- (14.99,1.3) |- ([yshift=-0.1cm]mrg.west);
+	\draw[w] (14.65,2.4) -| ([xshift=-0.23cm]mrg.south);
+	\draw[bus, draw=cF] (mrg.east) -- (17.08,3.2) -- (17.08,3.92) -- (16.6,3.92) -- (16.6,3.5);
+	\node[wd, rotate=90, anchor=north, text=cF] at (17.1,3.56) {forwarding};
+	\draw[bus] ([xshift=-0.55cm]mrg.south) |- (12.55,2.75) -- (12.55,2.95);
+	\node[sig, above] at (13.55,2.75) {write-back};
+
+	\node[plain, minimum width=1.3cm, minimum height=0.85cm] (fifo) at (16.4,0.85) {result FIFO};
+	\draw[bus] (16.4,4.3) -- (fifo.north);
+	\bw{16.4}{2.2}{32}
+	\draw[w] (14.65,0.65) -- (fifo.west |- 0,0.65);
+	\node[wd, align=left, anchor=south west] at (17.55,1.24) {AXI DMA\\S2MM};
+	\node[port] (md) at (17.45,1.1) {};
+	\node[port] (mv) at (17.45,0.85) {};
+	\node[port] (mr) at (17.45,0.6) {};
+	\draw[bus, ext, shorten >=0.5pt] (fifo.east |- md) -- (md.west);
+	\draw[w, ext, shorten >=0.5pt] (fifo.east |- mv) -- (mv.west);
+	\draw[w, ext, shorten >=0.3pt] (mr.west) -- (fifo.east |- mr);
+	\node[sig, anchor=west] at (17.58,1.1) {tdata};
+	\node[sig, anchor=west] at (17.58,0.85) {tvalid};
+	\node[sig, anchor=west] at (17.58,0.6) {tready};
+
+	\reg{2.1}{0.0}{5.45}{Input Registers}
+	\reg{5.75}{0.0}{5.45}{Tag Register}
+	\reg{9.95}{0.0}{5.45}{Issue Register}
+	\reg{14.2}{0.0}{5.45}{Read Register}
+	\node[logic, minimum width=1.4cm, minimum height=0.6cm] at (16.15,4.6) {reduce\\$\Sigma$ + roots};
+	\node[logic, minimum width=1.4cm, minimum height=0.6cm] at (16.15,3.2) {merge\\$q + \delta$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[tt=false]{libertine}
+\usepackage[libertine]{newtxmath}
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+\definecolor{b0}{HTML}{B9A5CF}
+\definecolor{b1}{HTML}{DCAFC0}
+\definecolor{b2}{HTML}{EADCB5}
+\definecolor{b3}{HTML}{B5CCDB}
+\definecolor{w0}{HTML}{7B5AA6}
+\definecolor{w1}{HTML}{C0587A}
+\definecolor{w2}{HTML}{C49A3A}
+\definecolor{w3}{HTML}{4A85AE}
+\begin{document}
+\begin{tabular}{@{}c@{\hspace{10mm}}c@{}}
+\resizebox{!}{55mm}{\input{tree_body.tex}} &
+\resizebox{!}{55mm}{\input{xbar_body.tex}} \\[2mm]
+\small (a) SALSA: $\nu_2$ placement of a 4-bit Fenwick tree &
+\small (b) XOR banking over a crossbar
+\end{tabular}
+\end{document}

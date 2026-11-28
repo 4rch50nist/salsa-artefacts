@@ -1,0 +1,5 @@
+[rtl, 16 lines/bank, 1-way LRU] SALSA output as issued; g bijective: True
+  node level:      miss rate 5.047%, evictions 85193, alias evictions 0
+  traversal level: fully cached 82.76% of 300000 requests, mean misses per request 0.2848
+    misses per request: 0: 82.76%, 1: 11.21%, 2: 3.27%, 3: 1.48%, 4: 0.65%, >4: 0.63%
+    fully cached by banked chain length: n=1: 89.2%, n=2: 87.6%, n=3: 86.1%, n=4: 85.0%, n=5: 80.8%, n=6: 79.3%, n=7: 75.8%, n=8: 79.3%, n=9: 81.1%, n=10: 78.7%, n=11: 71.0%
