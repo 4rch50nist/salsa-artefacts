@@ -28,7 +28,7 @@ module xor_fen_top #(
 
 `ifndef SYNTHESIS
     initial begin
-        if ((1 << BW) != B)  $fatal(1, "B must be a power of two");
+        if ((1 << BW) != B)  $fatal(1, "Bs must be a power of two");
         if (BW != 4)         $fatal(1, "XOR fold is written for 4-bit banks");
         if (W - BW != K)     $fatal(1, "set = x >> 4 must be K bits wide, like SALSA's");
     end

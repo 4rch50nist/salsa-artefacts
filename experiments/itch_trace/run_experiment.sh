@@ -45,7 +45,7 @@ else
         mv "$ITCH.part" "$ITCH"
     fi
     gzip -t "$ITCH"
-    step "events.csv (3,000,000 events, legacy accounting)"
+    step "events.csv (3,000,000 events, legacy)"
     g++ -O2 -std=c++17 -o legacy_itch_events "$H/legacy_itch_events.cpp" -lz
     ./legacy_itch_events "$ITCH" events.csv --limit 3000000
 fi
